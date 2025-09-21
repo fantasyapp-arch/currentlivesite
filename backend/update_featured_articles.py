@@ -14,7 +14,7 @@ async def update_featured_articles():
     try:
         # Connect to MongoDB
         client = AsyncIOMotorClient(MONGO_URL)
-        db = client.urbane_magazine
+        db = client.just_urbane
         
         print("🔄 Updating articles to be featured and trending...")
         
