@@ -7,7 +7,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from datetime import datetime
 
 # MongoDB configuration
-MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://mongo:27017/urbane_magazine')
+MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017/just_urbane')
 
 async def update_featured_articles():
     """Update some articles to be featured and trending for homepage display"""
