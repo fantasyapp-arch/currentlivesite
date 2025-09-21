@@ -642,8 +642,8 @@ async def get_articles(
 
 @app.get("/api/articles/{article_id}")
 async def get_article(article_id: str):
-    # Try to find by ID first, then by slug
-    article = db.articles.find_one({"$or": [{"id": article_id}, {"slug": article_id}]})
+    # Try to find by _id first, then by slug
+    article = db.articles.find_one({"$or": [{"_id": article_id}, {"slug": article_id}]})
     if not article:
         raise HTTPException(status_code=404, detail="Article not found")
     
