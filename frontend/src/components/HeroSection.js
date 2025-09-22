@@ -27,7 +27,7 @@ const HeroSection = ({ featuredArticle, trendingArticles = [] }) => {
           <img
             src={featuredArticle.hero_image || '/placeholder-hero.jpg'}
             alt={featuredArticle.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain bg-gray-50"
             onError={(e) => {
               e.target.src = '/placeholder-hero.jpg';
             }}
