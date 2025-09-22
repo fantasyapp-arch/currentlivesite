@@ -50,7 +50,7 @@ const MensFashionSuitGuidePage = () => {
         <img 
           src={article.heroImage}
           alt="Perfect suit combinations for the modern professional man"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-gray-50"
         />
       </div>
 
@@ -128,7 +128,7 @@ const MensFashionSuitGuidePage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_justurbane-luxury/artifacts/t9lw0ha9_mohamad-khosravi-YGJ9vfuwyUg-unsplash.jpg"
               alt="Professional businessman in a perfectly tailored suit demonstrating corporate excellence and modern fashion"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               The perfect example of corporate dressing excellence - confidence meets style in professional attire
@@ -151,7 +151,7 @@ const MensFashionSuitGuidePage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_justurbane-luxury/artifacts/8g715xvh_mohamad-khosravi-vS0Kya7E5V4-unsplash.jpg"
               alt="Elegant businessman in formal attire showcasing the refined style and sophisticated fashion choices for corporate professionals"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Sophisticated styling and attention to detail - the hallmarks of a well-dressed professional
@@ -214,7 +214,7 @@ const MensFashionSuitGuidePage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_justurbane-luxury/artifacts/qx8ns45s_mohamad-khosravi--eb0moHDPBI-unsplash.jpg"
               alt="Modern professional man in a navy blue suit demonstrating the perfect balance of style and sophistication in corporate fashion"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Navy blue sophistication - one of the essential colors every professional wardrobe needs
