@@ -28,7 +28,7 @@ export const useFeaturedArticles = () => {
     ['articles', 'featured'],
     () => articlesApi.getFeatured(),
     {
-      select: (data) => data, // API returns data directly, not wrapped
+      select: (response) => response.data, // Extract data from axios response
       staleTime: 10 * 60 * 1000, // 10 minutes
     }
   );
