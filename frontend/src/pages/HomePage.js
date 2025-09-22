@@ -119,7 +119,7 @@ const HomePage = () => {
                   </span>
                   <span className="flex items-center">
                     <Clock className="h-4 w-4 mr-2" />
-                    {heroArticle.reading_time} min read
+                    {heroArticle.reading_time || 5} min read
                   </span>
                 </div>
                 <Link 
