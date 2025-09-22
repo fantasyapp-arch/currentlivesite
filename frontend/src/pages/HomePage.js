@@ -106,7 +106,7 @@ const HomePage = () => {
                   {heroArticle.title}
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed">
-                  {heroArticle.excerpt || (heroArticle.body && heroArticle.body.substring(0, 200) + '...')}
+                  {heroArticle.dek || heroArticle.excerpt || (heroArticle.body && heroArticle.body.substring(0, 200) + '...')}
                 </p>
                 <div className="flex items-center space-x-6 text-sm text-gray-500">
                   <span className="flex items-center">
