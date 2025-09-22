@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, User, Play, Star, Calendar } from 'lucide-react';
 import { useArticles } from '../hooks/useArticles';
 import { formatDateShort } from '../utils/formatters';
+import ImageCarousel from '../components/ImageCarousel';
 
 const HomePage = () => {
   // Fetch real articles from database
