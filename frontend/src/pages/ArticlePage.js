@@ -282,7 +282,7 @@ const ArticlePage = () => {
               <img
                 src={displayArticle.hero_image || displayArticle.heroImage}
                 alt={displayArticle.title}
-                className="w-full h-96 md:h-[600px] object-cover"
+                className="w-full h-96 md:h-[600px] object-contain bg-gray-50"
                 onError={(e) => {
                   e.target.src = '/placeholder-article.jpg';
                 }}
