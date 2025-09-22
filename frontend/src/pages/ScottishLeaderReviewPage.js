@@ -50,7 +50,7 @@ const ScottishLeaderReviewPage = () => {
         <img 
           src={article.heroImage}
           alt="Scottish Leader Original Whiskey - Premium Scotch whiskey bottle with elegant packaging"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-gray-50"
         />
       </div>
 
@@ -140,7 +140,7 @@ const ScottishLeaderReviewPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_premium-articles/artifacts/714p0anm_Scottish%20Leader_3.jpg"
               alt="Scottish Leader Original Whiskey bottle and glass setup showcasing the premium packaging and presentation"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Scottish Leader Original Whiskey bottle and glass setup showcasing the premium packaging and presentation
