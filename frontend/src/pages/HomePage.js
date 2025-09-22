@@ -182,7 +182,7 @@ const HomePage = () => {
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Technology</h2>
               <p className="text-gray-600 text-lg">Innovation, gadgets, and the future of luxury tech</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
               {technologyArticles.slice(0, 3).map((article, index) => (
                 <motion.article
                   key={article.id}
@@ -288,7 +288,7 @@ const HomePage = () => {
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">People</h2>
               <p className="text-gray-600 text-lg">Exclusive interviews and celebrity profiles</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
               {peopleArticles.slice(0, 3).map((article, index) => (
                 <motion.article
                   key={article.id}
