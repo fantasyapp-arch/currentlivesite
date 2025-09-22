@@ -98,7 +98,7 @@ export const ArticlePageRight = ({ article, pageNumber }) => {
           <img
             src={article.hero_image}
             alt={article.title}
-            className="w-full h-48 object-cover"
+            className="w-full h-48 object-contain bg-gray-50"
             onError={(e) => {
               e.target.src = '/placeholder-article.jpg';
             }}
