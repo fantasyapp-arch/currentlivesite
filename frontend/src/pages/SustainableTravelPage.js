@@ -50,7 +50,7 @@ const SustainableTravelPage = () => {
         <img 
           src={article.heroImage}
           alt="Sustainable Travel - Environmental consciousness and eco-friendly tourism practices for responsible travelers"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-gray-50"
         />
       </div>
 
@@ -132,7 +132,7 @@ const SustainableTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_magazine-ui-update/artifacts/4oo2ga6h_shutterstock_1352447456.jpg"
               alt="Eco-friendly travel practices - Sustainable tourism and environmental conservation"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Sustainable travel practices help preserve natural destinations for future generations
@@ -159,7 +159,7 @@ const SustainableTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_magazine-ui-update/artifacts/j394uw8l_shutterstock_2093043016.jpg"
               alt="Sustainable transportation - Eco-friendly travel options and green transport choices"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Choose sustainable transport options like trains and buses to reduce your carbon footprint
@@ -186,7 +186,7 @@ const SustainableTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_magazine-ui-update/artifacts/gvn3ryam_shutterstock_644325913.jpg"
               alt="Sustainable souvenirs - Local handicrafts and traditional products supporting local economy"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Support local economies by purchasing traditional handicrafts and sustainable souvenirs
@@ -205,7 +205,7 @@ const SustainableTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_magazine-ui-update/artifacts/va4trn0r_shutterstock_572611777.jpg"
               alt="Eco-tourism destinations - Choosing sustainable travel locations and environmentally conscious tourism"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Choose eco-tourism destinations that prioritize sustainability and environmental conservation
@@ -220,7 +220,7 @@ const SustainableTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_magazine-ui-update/artifacts/9edzgrib_shutterstock_1611400012.jpg"
               alt="Sustainable travel destinations mapping - Exploring eco-friendly locations and responsible tourism planning"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Map out your sustainable travel destinations and plan eco-conscious journeys that benefit local communities
