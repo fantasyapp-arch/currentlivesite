@@ -233,7 +233,7 @@ const AboutPage = () => {
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-white shadow-lg group-hover:scale-105 transition-transform duration-300"
+                    className="w-24 h-24 rounded-full mx-auto object-contain bg-gray-50 border-4 border-white shadow-lg group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <h3 className="text-xl font-serif font-semibold text-primary-900 mb-2">
