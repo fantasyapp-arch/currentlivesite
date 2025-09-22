@@ -61,7 +61,7 @@ export const useSubcategoryArticles = (category, subcategory, params = {}) => {
     ['articles', 'subcategory', category, subcategory, params],
     async () => {
       const response = await articlesApi.getBySubcategory(category, subcategory, params);
-      return response; // API returns data directly
+      return response.data; // Extract data from axios response
     },
     {
       enabled: !!(category && subcategory),
