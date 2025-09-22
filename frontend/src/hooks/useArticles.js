@@ -50,7 +50,7 @@ export const useCategoryArticles = (category, params = {}) => {
     ['articles', 'category', category, params],
     () => articlesApi.getByCategory(category, params),
     {
-      select: (data) => data, // API returns data directly, not wrapped
+      select: (response) => response.data, // Extract data from axios response
       enabled: !!category,
     }
   );
