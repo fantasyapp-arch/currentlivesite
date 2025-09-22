@@ -14,7 +14,7 @@ const ArticlePage = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const { data: article, isLoading, error } = useArticle(slug);
-  const { data: allArticles } = useArticles();
+  const { data: allArticles = [] } = useArticles(); // Default to empty array
   const [isReaderOpen, setIsReaderOpen] = useState(false);
 
   useEffect(() => {
