@@ -123,7 +123,7 @@ const MagazineCoverCard = ({ issue, onReadClick, canRead, index = 0 }) => {
                     <img 
                       src={article.hero_image} 
                       alt=""
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain bg-gray-50"
                       onError={(e) => {
                         e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop';
                       }}
