@@ -1,137 +1,136 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Play, TrendingUp, Award, Clock, Eye, Crown, Sparkles, Star, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-// Hooks
-import { useFeaturedArticles, useTrendingArticles, useCategoryArticles } from '../hooks/useArticles';
-import { formatDateShort, formatReadingTime } from '../utils/formatters';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Clock, User, Play, Star, Calendar } from 'lucide-react';
 
 const HomePage = () => {
-  const { data: featuredArticles = [] } = useFeaturedArticles();
-  const { data: trendingArticles = [] } = useTrendingArticles();
-  
-  // Load articles from categories for GQ India-style sections
-  const { data: fashionArticles = [] } = useCategoryArticles('fashion', { limit: 6 });
-  const { data: techArticles = [] } = useCategoryArticles('technology', { limit: 4 });
-  const { data: businessArticles = [] } = useCategoryArticles('business', { limit: 4 });
-  const { data: travelArticles = [] } = useCategoryArticles('travel', { limit: 4 });
-
-  // Premium Article Card Component for GQ India Style
-  const PremiumCard = ({ article, layout = 'standard', index = 0 }) => {
-    if (layout === 'hero') {
-      return (
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: index * 0.15 }}
-        >
-          <Link to={`/article/${article.slug || article.id}`} className="group relative overflow-hidden rounded-3xl bg-white shadow-2xl hover:shadow-3xl transition-all duration-700 transform hover:-translate-y-2 block">
-            <div className="relative overflow-hidden">
-              <img
-                src={article.hero_image}
-                alt={article.title}
-                className="w-full h-[500px] lg:h-[650px] object-cover group-hover:scale-110 transition-transform duration-1000"
-                onError={(e) => {
-                  e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
-              
-              {/* Premium Badge */}
-              {article.is_premium && (
-                <div className="absolute top-6 right-6 z-30">
-                  <span className="bg-gradient-to-r from-gold-400 to-gold-600 text-black px-4 py-2 rounded-full text-sm font-black flex items-center shadow-xl">
-                    <Crown className="h-4 w-4 mr-2" />
-                    Premium
-                  </span>
-                </div>
-              )}
-
-              {/* Content Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12 z-20">
-                <div className="max-w-5xl">
-                  <span className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-full text-sm font-bold mb-6 uppercase tracking-wider shadow-lg">
-                    {article.category || 'Featured'}
-                  </span>
-                  
-                  <h1 className="text-4xl lg:text-6xl font-black leading-tight mb-6 font-serif text-white">
-                    {article.title}
-                  </h1>
-                  
-                  {article.body && (
-                    <p className="text-xl lg:text-2xl text-white/95 mb-8 leading-relaxed font-light max-w-4xl">
-                      {article.body.substring(0, 200)}...
-                    </p>
-                  )}
-                  
-                  <div className="flex flex-wrap items-center gap-8 text-white/90 text-lg">
-                    <span className="font-bold text-xl">By {article.author_name}</span>
-                    <span className="text-lg">{formatDateShort(article.published_at)}</span>
-                    <span className="flex items-center bg-white/20 px-4 py-2 rounded-full">
-                      <Clock className="h-5 w-5 mr-2" />
-                      {formatReadingTime(article.reading_time)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Link>
-        </motion.div>
-      );
-    }
-
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: index * 0.15 }}
-      >
-        <Link to={`/article/${article.slug || article.id}`} className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border border-gray-100 block">
-          <div className="relative overflow-hidden">
-            <img
-              src={article.hero_image}
-              alt={article.title}
-              className="w-full h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-600"
-              onError={(e) => {
-                e.target.src = 'https://images.unsplash.com/photo-1613909671501-f9678ffc1d33?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
-              }}
-            />
-            
-            {article.is_premium && (
-              <div className="absolute top-4 right-4">
-                <span className="bg-gold-500 text-black px-3 py-1 rounded-full text-xs font-bold flex items-center">
-                  <Crown className="h-3 w-3 mr-1" />
-                  Premium
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="p-6 lg:p-8">
-            <span className="inline-flex items-center bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
-              {article.category || 'Article'}
-            </span>
-            
-            <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-4 leading-tight font-serif group-hover:text-blue-600 transition-colors">
-              {article.title}
-            </h3>
-            
-            {article.body && (
-              <p className="text-gray-700 mb-5 leading-relaxed line-clamp-2">
-                {article.body.substring(0, 150)}...
-              </p>
-            )}
-            
-            <div className="flex items-center justify-between text-sm text-gray-500">
-              <span className="font-semibold">By {article.author_name}</span>
-              <span>{formatDateShort(article.published_at)}</span>
-            </div>
-          </div>
-        </Link>
-      </motion.div>
-    );
+  // Hero Article
+  const heroArticle = {
+    title: "The Art of Modern Luxury: Where Heritage Meets Innovation",
+    excerpt: "Exploring how contemporary luxury brands balance traditional craftsmanship with cutting-edge innovation to create timeless masterpieces that define the future of premium lifestyle.",
+    category: "Culture",
+    author: "Arjun Malhotra",
+    date: "Jan 15, 2025",
+    readTime: "8 min read",
+    image: "https://images.unsplash.com/photo-1559839049-2b350c4284cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
   };
+
+  // Featured Articles by Category
+  const fashionArticles = [
+    {
+      title: "Timeless Elegance: The Modern Gentleman's Guide",
+      excerpt: "Master the art of sophisticated dressing with essential style principles that transcend seasonal trends",
+      author: "Priya Sharma",
+      date: "Jan 14, 2025",
+      readTime: "6 min read",
+      image: "https://images.unsplash.com/photo-1613909671501-f9678ffc1d33?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Milan Fashion Week: Spring 2025 Highlights",
+      excerpt: "The latest collections from Italy's fashion capital showcase innovation and traditional craftsmanship",
+      author: "Alessandro Rossi",
+      date: "Jan 13, 2025", 
+      readTime: "5 min read",
+      image: "https://images.unsplash.com/photo-1591884807235-1dc6c2e148b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Luxury Accessories: Investment Pieces That Last",
+      excerpt: "Building a sophisticated wardrobe with timeless luxury accessories that retain their value",
+      author: "Kavya Singh",
+      date: "Jan 12, 2025",
+      readTime: "7 min read",
+      image: "https://images.unsplash.com/photo-1591348278863-a8fb3887e2aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    }
+  ];
+
+  const watchesArticles = [
+    {
+      title: "Patek Philippe: The Pinnacle of Swiss Horology",
+      excerpt: "Understanding what makes this manufacturer the most revered name in luxury watchmaking",
+      author: "Vikram Singh",
+      date: "Jan 11, 2025",
+      readTime: "10 min read",
+      image: "https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Vintage Watch Collecting: A Beginner's Guide",
+      excerpt: "How to start building a prestigious collection of vintage timepieces with confidence",
+      author: "Rajesh Gupta",
+      date: "Jan 10, 2025",
+      readTime: "8 min read",
+      image: "https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    }
+  ];
+
+  const lifestyleArticles = [
+    {
+      title: "Atlantis The Palm: A Mythical Journey to Dubai's Crown Jewel",
+      excerpt: "Experience the luxury and opulence of Dubai's most iconic resort, where myth meets reality in the heart of Palm Jumeirah",
+      author: "Chahat Dalal",
+      date: "July 2022",
+      readTime: "8 min read",
+      image: "https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/jcqtiy5s_phy2015.rst.ath.atlantiswithpalm-angle-colour-hr.jpg",
+      category: "Travel",
+      subcategory: "Luxury Stays",
+      slug: "atlantis-the-palm-dubai"
+    },
+    {
+      title: "The Art of Fine Dining at Home",
+      excerpt: "Creating restaurant-quality culinary experiences in the comfort of your own space",
+      author: "Chef Anita Sharma",
+      date: "Jan 9, 2025",
+      readTime: "9 min read",
+      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Luxury Travel: Hidden Gems of 2025",
+      excerpt: "Exclusive destinations that offer unparalleled experiences for the discerning traveler",
+      author: "Rohit Kumar", 
+      date: "Jan 8, 2025",
+      readTime: "12 min read",
+      image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    }
+  ];
+
+  const cultureArticles = [
+    {
+      title: "Contemporary Art: Investment Trends 2025",
+      excerpt: "Navigating the modern art market with expert insights and strategic guidance",
+      author: "Dr. Maya Patel",
+      date: "Jan 7, 2025",
+      readTime: "11 min read", 
+      image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Opera Houses: Architectural Marvels",
+      excerpt: "Exploring the world's most stunning cultural landmarks and their timeless beauty",
+      author: "Isabella Martinez",
+      date: "Jan 6, 2025",
+      readTime: "8 min read",
+      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    }
+  ];
+
+  const videoContent = [
+    {
+      title: "Inside Swiss Watch Manufacturing",
+      duration: "15:42",
+      category: "Watches",
+      thumbnail: "https://images.unsplash.com/photo-1594534475808-b18fc33b045e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Fashion Week Runway Review",
+      duration: "10:30",
+      category: "Fashion",
+      thumbnail: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Luxury Home Design Tour",
+      duration: "12:15",
+      category: "Lifestyle",
+      thumbnail: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-blue-50">
