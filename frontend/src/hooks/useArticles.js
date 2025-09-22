@@ -17,7 +17,7 @@ export const useArticle = (id) => {
     ['article', id],
     () => articlesApi.getById(id),
     {
-      select: (response) => response.data || response,
+      select: (response) => response.data,
       enabled: !!id,
     }
   );
