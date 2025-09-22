@@ -110,7 +110,7 @@ const HomePage = () => {
                 <img 
                   src={heroArticle.hero_image}
                   alt={heroArticle.title}
-                  className="w-full h-64 lg:h-80 object-contain bg-gray-50"
+                  className="w-full h-64 lg:h-80 object-cover"
                   onError={(e) => {
                     e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?w=800&h=600&fit=crop&crop=faces,center&auto=format&q=90';
                   }}
