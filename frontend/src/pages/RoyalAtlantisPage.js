@@ -48,7 +48,7 @@ const RoyalAtlantisPage = () => {
         <img 
           src={article.heroImage}
           alt="Atlantis The Palm Dubai aerial view"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-gray-50"
         />
       </div>
 
@@ -137,7 +137,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/4j4cxvva_phy2018.rst.ath.atpdayshot-landscape-hr-2.jpg"
               alt="Atlantis The Palm Dubai - A magnificent view during daytime showcasing the resort's grandeur"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Atlantis The Palm Dubai - A magnificent view during daytime showcasing the resort's grandeur
@@ -152,7 +152,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/cfuimrxd_atlantisthepalm-interior-dalechihulyglasssculpture.jpg"
               alt="Dale Chihuly's magnificent glass sculpture in the Atlantis lobby - a colorful masterpiece resembling Medusa's head"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Dale Chihuly's magnificent glass sculpture in the Atlantis lobby - a colorful masterpiece resembling Medusa's head
@@ -187,7 +187,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/pqm94rpj_conciergelounge-interiorcopy-345813.jpg"
               alt="The exclusive Imperial Club Lounge at Atlantis The Palm - luxury and comfort fit for royalty"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               The exclusive Imperial Club Lounge at Atlantis The Palm - luxury and comfort fit for royalty
@@ -202,7 +202,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/dqllyif6_ossiano-dininginterior3.jpg"
               alt="Ossiano restaurant at Atlantis The Palm - fine dining with underwater views bringing the myth of Atlantis to life"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Ossiano restaurant at Atlantis The Palm - fine dining with underwater views bringing the myth of Atlantis to life
@@ -229,7 +229,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/hvr25apg_guest-activities-and-services-pool-and-beach-26-08-2015-4224ext.jpg"
               alt="Family enjoying snorkeling and beach activities at Atlantis The Palm - crystal clear waters and perfect family fun"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Family enjoying snorkeling and beach activities at Atlantis The Palm - crystal clear waters and perfect family fun
@@ -240,7 +240,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/nz28aebm_theroyalpool-night.jpg"
               alt="The Royal Pool at Atlantis The Palm illuminated beautifully at night - a magical aquatic paradise"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               The Royal Pool at Atlantis The Palm illuminated beautifully at night - a magical aquatic paradise
@@ -259,7 +259,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/087etp4c_underwatersuite-coupleinlivingroom.jpg"
               alt="Couple relaxing in the luxurious underwater suite living room - floor-to-ceiling aquarium views creating an otherworldly experience"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Couple relaxing in the luxurious underwater suite living room - floor-to-ceiling aquarium views creating an otherworldly experience
@@ -274,7 +274,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/enbkmd9u_phy2020.rms.sig.underwatersuite.lifestyle.bedroomcouple-mr%20%281%29.jpg"
               alt="Romantic underwater suite bedroom with spectacular aquarium views - the ultimate luxury accommodation experience"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Romantic underwater suite bedroom with spectacular aquarium views - the ultimate luxury accommodation experience
@@ -289,7 +289,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/vmfhnhhv_underwatersuitebathroom1-865660.jpg"
               alt="Luxurious underwater suite bathroom with aquarium views - bathing while surrounded by marine life"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Luxurious underwater suite bathroom with aquarium views - bathing while surrounded by marine life
@@ -312,7 +312,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/wckneswt_hakkasan-lounge.jpg"
               alt="Hakkasan lounge at Atlantis The Palm - sophisticated ambiance with modern design and premium entertainment"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Hakkasan lounge at Atlantis The Palm - sophisticated ambiance with modern design and premium entertainment
@@ -335,7 +335,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/c97hh41r_seafiresteakhouse-locallyproducedburratasalad1.jpg"
               alt="Exquisite locally produced burrata salad at Seafire Steakhouse - a perfect blend of fresh ingredients and premium presentation"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Exquisite locally produced burrata salad at Seafire Steakhouse - a perfect blend of fresh ingredients and premium presentation
@@ -350,7 +350,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/3pqxqk8y_bsk-food-wingscopy-490766.jpg"
               alt="Signature wings at Bread Street Kitchen by Gordon Ramsay - perfectly prepared with authentic flavors"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Signature wings at Bread Street Kitchen by Gordon Ramsay - perfectly prepared with authentic flavors
@@ -365,7 +365,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/akx8vctw_nobu-blacksamurai-cocktail.jpg"
               alt="Black Samurai cocktail at Nobu - an artistic masterpiece with blackberries and premium spirits"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Black Samurai cocktail at Nobu - an artistic masterpiece with blackberries and premium spirits
@@ -380,7 +380,7 @@ const RoyalAtlantisPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_slick-page-turner/artifacts/f8du00p6_nobu-varlonadarkchocolate-dessert.png"
               alt="Valrhona dark chocolate dessert at Nobu - an elegant finale to exceptional dining"
-              className="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic">
               Valrhona dark chocolate dessert at Nobu - an elegant finale to exceptional dining
