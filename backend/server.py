@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Depends, status, File, UploadFile, Query, Request, Response
+from fastapi import FastAPI, HTTPException, Depends, status, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pymongo import MongoClient
@@ -12,9 +12,6 @@ import os
 from dotenv import load_dotenv
 import uuid
 import json
-from pathlib import Path
-import shutil
-import aiohttp
 import razorpay
 import hmac
 import hashlib
