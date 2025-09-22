@@ -9,7 +9,7 @@ import { AuthProvider } from './context/AuthContext';
 // Components
 import Header from './components/Header';
 import Footer from './components/Footer';
-import OfferBanner from './components/OfferBanner';
+
 import ScrollToTop from './components/ScrollToTop';
 
 // Pages
