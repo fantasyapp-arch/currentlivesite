@@ -277,7 +277,7 @@ const ArticlePage = () => {
           </div>
 
           {/* Magazine Reader Button - Show for all users */}
-          {allArticles && allArticles.length > 0 && (
+          {Array.isArray(allArticles) && allArticles.length > 0 && (
             <div className="mt-6 pt-6 border-t border-gray-100">
               <button
                 onClick={openMagazineReader}
