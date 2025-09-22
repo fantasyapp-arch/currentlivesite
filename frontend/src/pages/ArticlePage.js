@@ -20,7 +20,7 @@ const ArticlePage = () => {
   const { user, isAuthenticated } = useAuth();
   const { data: article, isLoading, error } = useArticle(slug);
   const { data: allArticles = [] } = useArticles(); // Default to empty array
-  const [isReaderOpen, setIsReaderOpen] = useState(false);
+  // Magazine reader state removed
 
   useEffect(() => {
     window.scrollTo(0, 0);
