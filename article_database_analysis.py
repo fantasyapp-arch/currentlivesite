@@ -11,7 +11,7 @@ from datetime import datetime
 from typing import Dict, Any, List, Optional
 
 class ArticleDatabaseAnalyzer:
-    def __init__(self, base_url: str = "https://luxury-content-1.preview.emergentagent.com/api"):
+    def __init__(self, base_url: str = "https://just-urbane-sync.preview.emergentagent.com/api"):
         self.base_url = base_url
         self.session = requests.Session()
         self.analysis_results = []
