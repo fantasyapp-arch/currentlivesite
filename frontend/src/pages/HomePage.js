@@ -87,7 +87,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* HERO SECTION - Exactly like your live site */}
+      {/* HERO SECTION - Sunseeker Yacht (matching your live site) */}
       {heroArticle && (
         <section className="relative bg-white">
           <div className="max-w-6xl mx-auto px-6 py-12">
@@ -106,7 +106,7 @@ const HomePage = () => {
                   {heroArticle.title}
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed">
-                  {heroArticle.summary || heroArticle.dek || (heroArticle.body && heroArticle.body.substring(0, 200) + '...')}
+                  {heroArticle.excerpt || (heroArticle.body && heroArticle.body.substring(0, 200) + '...')}
                 </p>
                 <div className="flex items-center space-x-6 text-sm text-gray-500">
                   <span className="flex items-center">
