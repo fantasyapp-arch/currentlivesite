@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, User, Play, Star, Calendar } from 'lucide-react';
+import { ArrowRight, Clock, User, Calendar } from 'lucide-react';
 import { useArticles } from '../hooks/useArticles';
 import { formatDateShort } from '../utils/formatters';
 
@@ -13,7 +13,6 @@ const HomePage = () => {
   const getArticleRoute = (article) => {
     const slug = article.slug;
     // Use dedicated routes for our integrated articles
-    if (slug === 'atlantis-the-palm-dubai') return '/atlantis-the-palm-dubai';
     if (slug === 'celini-food-review-mumbai') return '/celini-food-review-mumbai';
     if (slug === 'scottish-leader-whiskey-review') return '/scottish-leader-whiskey-review';
     if (slug === 'when-in-france-travel-destinations') return '/when-in-france-travel-destinations';
@@ -21,20 +20,24 @@ const HomePage = () => {
     if (slug === 'perfect-suit-guide-men-corporate-dressing') return '/perfect-suit-guide-men-corporate-dressing';
     if (slug === 'oscars-2022-best-dressed-fashion-red-carpet') return '/oscars-2022-best-dressed-fashion-red-carpet';
     if (slug === 'sunseeker-65-sport-luxury-yacht-review') return '/sunseeker-65-sport-luxury-yacht-review';
-    if (slug === 'double-wristing-smartwatch-traditional-watch-trend') return '/double-wristing-smartwatch-traditional-watch-trend';
     if (slug === 'aastha-gill-buzz-queen-bollywood-singer-interview') return '/aastha-gill-buzz-queen-bollywood-singer-interview';
+    if (slug === 'testing-the-future-of-technology-test') return '/testing-the-future-of-technology-test';
+    if (slug === 'ai-transforming-life') return '/ai-transforming-life';
     return `/article/${slug}`;
   };
 
-  // Filter articles by category
+  // Filter articles by category - matching your live website categories
   const fashionArticles = articles.filter(article => article.category === 'fashion');
   const technologyArticles = articles.filter(article => article.category === 'technology');
   const travelArticles = articles.filter(article => article.category === 'travel');
   const peopleArticles = articles.filter(article => article.category === 'people');
-  const luxuryArticles = articles.filter(article => article.category === 'luxury');
   const foodArticles = articles.filter(article => article.category === 'food');
+  const luxuryArticles = articles.filter(article => article.category === 'luxury');
+  
+  // Get featured articles
+  const featuredArticles = articles.filter(article => article.featured === true);
 
-  // Select hero article (use luxury yacht as hero)
+  // Select hero article (Sunseeker yacht as in your live website)
   const heroArticle = luxuryArticles.find(article => article.slug?.includes('sunseeker')) || luxuryArticles[0] || articles[0];
 
   if (isLoading) {
