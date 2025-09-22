@@ -78,9 +78,9 @@ const HomePage = () => {
             <div className="flex-shrink-0 order-3 md:order-3">
               <Link
                 to="/pricing"
-                className="bg-gray-900 text-white px-6 py-2 rounded-lg hover:bg-gray-800 transition-colors font-semibold text-sm"
+                className="bg-black text-white px-6 md:px-8 py-2 md:py-3 font-bold text-sm tracking-wide hover:bg-gray-800 transition-colors inline-block"
               >
-                Subscribe Now
+                BUY NOW!
               </Link>
             </div>
           </div>
