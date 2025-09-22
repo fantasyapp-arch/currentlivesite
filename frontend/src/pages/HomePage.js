@@ -258,51 +258,51 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* TRAVEL SECTION - Exactly like your live site */}
+      {/* TRAVEL SECTION */}
       {travelArticles.length > 0 && (
-        <section className="bg-gray-50 py-16">
+        <section className="py-16 bg-white">
           <div className="max-w-6xl mx-auto px-6">
             <div className="mb-12">
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Travel</h2>
-              <p className="text-gray-600 text-lg">Premium destinations and luxury experiences</p>
+              <p className="text-gray-600">Premium destinations and luxury experiences</p>
             </div>
-            
             <div className="grid md:grid-cols-2 gap-8">
               {travelArticles.slice(0, 2).map((article, index) => (
-                <motion.article 
+                <motion.article
                   key={article.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                  className="group"
                 >
                   <Link to={getArticleRoute(article)} className="block">
-                    <div className="relative">
-                      <img 
+                    <div className="relative overflow-hidden rounded-lg mb-4">
+                      <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                         onError={(e) => {
-                          e.target.src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                          e.target.src = 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
                         }}
                       />
-                      <div className="absolute bottom-4 left-4">
-                        <span className="bg-green-600 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
-                          {article.subcategory || 'travel'}
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-black text-white px-3 py-1 rounded text-sm font-medium uppercase">
+                          {article.subcategory}
                         </span>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
-                        {article.title}
-                      </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed text-sm">
-                        {article.summary || article.dek || (article.body && article.body.substring(0, 120) + '...')}
-                      </p>
-                      <div className="flex items-center justify-between text-sm text-gray-500">
-                        <span>{article.author_name}</span>
-                        <span>{article.reading_time} min read</span>
-                      </div>
+                    <h3 className="text-xl font-serif font-bold text-gray-900 mb-2 group-hover:text-gray-600 transition-colors">
+                      {article.title}
+                    </h3>
+                    <p className="text-gray-600 mb-3 line-clamp-3">
+                      {article.excerpt || (article.body && article.body.substring(0, 150) + '...')}
+                    </p>
+                    <div className="flex items-center text-sm text-gray-500">
+                      <span>{article.author_name}</span>
+                      <span className="mx-2">•</span>
+                      <span>{formatDateShort(article.published_at)}</span>
+                      <span className="mx-2">•</span>
+                      <span>{article.reading_time} min read</span>
                     </div>
                   </Link>
                 </motion.article>
