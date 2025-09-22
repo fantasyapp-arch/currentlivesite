@@ -23,7 +23,7 @@ const ImageCarousel = () => {
     },
     {
       id: 3,
-      image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1920&h=600&fit=crop&crop=center&auto=format&q=95",
+      image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1920&h=600&fit=crop&crop=center&auto=format&q=90",
       alt: "Premium Technology",
       title: "Tech Innovation",
       description: "Where cutting-edge technology meets luxury design",
