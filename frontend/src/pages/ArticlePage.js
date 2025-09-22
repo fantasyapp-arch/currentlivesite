@@ -10,8 +10,13 @@ import { useArticle, useArticles } from '../hooks/useArticles';
 import { formatDate, formatReadingTime } from '../utils/formatters';
 
 const ArticlePage = () => {
-  const { slug } = useParams();
+  const { slug: paramSlug } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
+  
+  // Extract slug from either params or current pathname
+  const slug = paramSlug || location.pathname.replace('/', '');
+  
   const { user, isAuthenticated } = useAuth();
   const { data: article, isLoading, error } = useArticle(slug);
   const { data: allArticles = [] } = useArticles(); // Default to empty array
