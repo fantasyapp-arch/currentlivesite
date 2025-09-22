@@ -115,7 +115,7 @@ const HomePage = () => {
                   </span>
                   <span className="flex items-center">
                     <Calendar className="h-4 w-4 mr-2" />
-                    {formatDateShort(heroArticle.published_at)}
+                    {heroArticle.published_at ? formatDateShort(heroArticle.published_at) : 'Today'}
                   </span>
                   <span className="flex items-center">
                     <Clock className="h-4 w-4 mr-2" />
