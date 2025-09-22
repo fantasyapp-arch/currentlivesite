@@ -50,7 +50,7 @@ const CeliniFoodReviewPage = () => {
         <img 
           src={article.heroImage}
           alt="Celini Restaurant - Elegant fine dining Italian restaurant at Grand Hyatt Mumbai"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-gray-50"
         />
       </div>
 
@@ -152,7 +152,7 @@ const CeliniFoodReviewPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_premium-articles/artifacts/y11dlu6i_Spaghetti%20Aglio%2C%20Olio%20e%20Peperoncino.jpg"
               alt="Spaghetti Aglio, Olio e Peperoncino - Classic Italian pasta with garlic, olive oil, and chili perfectly prepared at Celini"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Spaghetti Aglio, Olio e Peperoncino - Classic Italian pasta with garlic, olive oil, and chili perfectly prepared at Celini
@@ -167,7 +167,7 @@ const CeliniFoodReviewPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_premium-articles/artifacts/ytkfcv98_Caprese%20and%20Prosciutto.jpg"
               alt="Caprese and Prosciutto - Fresh mozzarella, cherry tomatoes, basil, and premium prosciutto representing the finest Italian antipasti"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Caprese and Prosciutto - Fresh mozzarella, cherry tomatoes, basil, and premium prosciutto representing the finest Italian antipasti
