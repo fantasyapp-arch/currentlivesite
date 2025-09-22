@@ -56,61 +56,63 @@ const HomePage = () => {
 
       {/* HERO SECTION - Sunseeker Yacht (matching your live site) */}
       {heroArticle && (
-        <section className="relative bg-white">
-          <div className="max-w-6xl mx-auto px-6 py-12">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              {/* Hero Content */}
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="space-y-6"
+        <section className="bg-white py-12">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              {/* Content Column */}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="order-2 lg:order-1"
               >
-                <div className="inline-block bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium uppercase tracking-wide">
-                  {heroArticle.subcategory || heroArticle.category}
+                <div className="mb-3">
+                  <span className="bg-black text-white px-3 py-1 text-xs font-medium uppercase tracking-wide">
+                    {heroArticle.subcategory || heroArticle.category}
+                  </span>
                 </div>
-                <h1 className="text-4xl lg:text-5xl font-serif font-bold text-gray-900 leading-tight">
+                <h1 className="text-2xl lg:text-3xl font-serif font-bold text-gray-900 mb-4 leading-tight">
                   {heroArticle.title}
                 </h1>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  {heroArticle.dek || heroArticle.excerpt || (heroArticle.body && heroArticle.body.substring(0, 200) + '...')}
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  {heroArticle.dek || heroArticle.excerpt || (heroArticle.body && heroArticle.body.substring(0, 150) + '...')}
                 </p>
-                <div className="flex items-center space-x-6 text-sm text-gray-500">
+                <div className="flex items-center gap-4 text-xs text-gray-500 mb-6">
                   <span className="flex items-center">
-                    <User className="h-4 w-4 mr-2" />
+                    <User className="h-3 w-3 mr-1" />
                     {heroArticle.author_name}
                   </span>
                   <span className="flex items-center">
-                    <Calendar className="h-4 w-4 mr-2" />
+                    <Calendar className="h-3 w-3 mr-1" />
                     {heroArticle.published_at ? formatDateShort(heroArticle.published_at) : 'Today'}
                   </span>
                   <span className="flex items-center">
-                    <Clock className="h-4 w-4 mr-2" />
-                    {heroArticle.reading_time || 5} min read
+                    <Clock className="h-3 w-3 mr-1" />
+                    {heroArticle.reading_time || 5} min
                   </span>
                 </div>
-                <Link 
+                <Link
                   to={getArticleRoute(heroArticle)}
-                  className="inline-flex items-center text-gray-900 font-semibold hover:text-gray-600 transition-colors"
+                  className="inline-flex items-center bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 font-medium transition-colors group text-sm"
                 >
                   Read Article
-                  <ArrowRight className="h-4 w-4 ml-2" />
+                  <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </motion.div>
 
-              {/* Hero Image */}
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="relative"
+              {/* Image Column */}
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="order-1 lg:order-2"
               >
                 <img 
                   src={heroArticle.hero_image}
                   alt={heroArticle.title}
-                  className="w-full h-[400px] lg:h-[500px] object-cover rounded-lg shadow-lg"
+                  className="w-full h-64 lg:h-80 object-cover"
                   onError={(e) => {
-                    e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?w=1920&h=1080&fit=crop&crop=faces,center&auto=format&q=90';
+                    e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?w=800&h=600&fit=crop&crop=faces,center&auto=format&q=90';
                   }}
                 />
               </motion.div>
