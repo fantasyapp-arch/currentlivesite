@@ -346,7 +346,7 @@ const ArticlePage = () => {
                   <p>No content available</p>
                 )}
                 
-                <style jsx>{`
+                <style>{`
                   .article-content img.article-image {
                     width: 100%;
                     height: 400px;
