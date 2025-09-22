@@ -29,7 +29,7 @@ const HomePage = () => {
               <img
                 src={article.hero_image}
                 alt={article.title}
-                className="w-full h-[500px] lg:h-[650px] object-cover group-hover:scale-110 transition-transform duration-1000"
+                className="w-full h-[500px] lg:h-[650px] object-contain bg-gray-50 group-hover:scale-110 transition-transform duration-1000"
                 onError={(e) => {
                   e.target.src = '/placeholder-image.jpg';
                 }}
@@ -90,7 +90,7 @@ const HomePage = () => {
             <img
               src={article.hero_image}
               alt={article.title}
-              className="w-full h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-600"
+              className="w-full h-64 lg:h-72 object-contain bg-gray-50 group-hover:scale-105 transition-transform duration-600"
               onError={(e) => {
                 e.target.src = '/placeholder-image.jpg';
               }}
