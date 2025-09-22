@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reusable Components - Vanilla HTML/CSS/JS (PHP Compatible)</title>
+    <style>
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* CAROUSEL COMPONENT STYLES */
+        .image-carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .carousel-content {
+            color: white;
+            max-width: 600px;
+        }
+
+        .carousel-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Navigation Arrows */
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        /* Navigation Dots */
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ARTICLE CARD COMPONENT STYLES */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-card.horizontal {
+            flex-direction: row;
+            max-width: 600px;
+        }
+
+        .article-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-card:not(.horizontal) .article-image-container {
+            height: 220px;
+        }
+
+        .article-card.horizontal .article-image-container {
+            width: 50%;
+            height: 280px;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* This ensures no cropping */
+            background-color: #f8f9fa; /* Light background for better contrast */
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image {
+            transform: scale(1.05);
+        }
+
+        .article-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 12px;
+            background: #6366f1;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 20px;
+            z-index: 5;
+        }
+
+        /* Category Colors */
+        .category-fashion { background: #ec4899; }
+        .category-technology { background: #3b82f6; }
+        .category-travel { background: #10b981; }
+        .category-food { background: #f59e0b; }
+        .category-luxury { background: #8b5cf6; }
+        .category-people { background: #ef4444; }
+        .category-lifestyle { background: #14b8a6; }
+
+        .article-content {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card.horizontal .article-content {
+            width: 50%;
+        }
+
+        .article-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.3s ease;
+        }
+
+        .article-card:hover .article-title {
+            color: #3b82f6;
+        }
+
+        .article-excerpt {
+            color: #6b7280;
+            margin-bottom: 16px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-top: auto;
+        }
+
+        .article-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .article-author {
+            font-weight: 500;
+        }
+
+        .reading-time {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .article-date {
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .carousel-title {
+                font-size: 2rem;
+            }
+
+            .carousel-subtitle {
+                font-size: 1rem;
+            }
+
+            .article-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-card.horizontal {
+                flex-direction: column;
+            }
+
+            .article-card.horizontal .article-image-container {
+                width: 100%;
+                height: 220px;
+            }
+
+            .article-card.horizontal .article-content {
+                width: 100%;
+            }
+        }
+
+        /* Utility Classes */
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .text-center { text-align: center; }
+        .font-bold { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center font-bold mb-8" style="font-size: 2.5rem;">Reusable Components</h1>
+        
+        <!-- IMAGE CAROUSEL COMPONENT -->
+        <div class="mb-8">
+            <h2 class="font-bold mb-4" style="font-size: 1.5rem;">Image Carousel Component</h2>
+            <div class="image-carousel" id="carousel">
+                <div class="carousel-container">
+                    <!-- Slides will be generated by JavaScript -->
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <button class="carousel-nav carousel-prev" onclick="previousSlide()">
+                    &#8249;
+                </button>
+                <button class="carousel-nav carousel-next" onclick="nextSlide()">
+                    &#8250;
+                </button>
+                
+                <!-- Navigation Dots -->
+                <div class="carousel-dots" id="carouselDots">
+                    <!-- Dots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTICLE CARDS COMPONENT -->
+        <div class="mb-8">
+            <h2 class="font-bold mb-4" style="font-size: 1.5rem;">Article Cards Component</h2>
+            
+            <h3 class="font-bold mb-4">Vertical Layout</h3>
+            <div class="article-grid" id="verticalCards">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+
+            <h3 class="font-bold mb-4">Horizontal Layout</h3>
+            <div style="display: flex; flex-direction: column; gap: 24px;" id="horizontalCards">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CAROUSEL JAVASCRIPT
+        class ImageCarousel {
+            constructor(containerId, images = []) {
+                this.container = document.getElementById(containerId);
+                this.images = images.length > 0 ? images : this.getDefaultImages();
+                this.currentIndex = 0;
+                this.autoPlayInterval = null;
+                this.isPlaying = true;
+                
+                this.init();
+                this.startAutoPlay();
+            }
+
+            getDefaultImages() {
+                return [
+                    {
+                        url: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=600&fit=crop',
+                        title: 'Luxury Living',
+                        subtitle: 'Experience the finest in modern luxury lifestyle'
+                    },
+                    {
+                        url: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&h=600&fit=crop',
+                        title: 'Premium Yachts',
+                        subtitle: 'Discover the ultimate luxury yacht experience'
+                    },
+                    {
+                        url: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&h=600&fit=crop',
+                        title: 'Fashion Forward',
+                        subtitle: 'Stay ahead with the latest fashion trends'
+                    }
+                ];
+            }
+
+            init() {
+                const carouselContainer = this.container.querySelector('.carousel-container');
+                const dotsContainer = this.container.querySelector('#carouselDots');
+
+                // Create slides
+                this.images.forEach((image, index) => {
+                    const slide = document.createElement('div');
+                    slide.className = `carousel-slide ${index === 0 ? 'active' : ''}`;
+                    slide.style.backgroundImage = `url(${image.url})`;
+                    
+                    slide.innerHTML = `
+                        <div class="carousel-overlay">
+                            <div class="carousel-content">
+                                <h2 class="carousel-title">${image.title}</h2>
+                                <p class="carousel-subtitle">${image.subtitle}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    carouselContainer.appendChild(slide);
+                });
+
+                // Create dots
+                this.images.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+                    dot.onclick = () => this.goToSlide(index);
+                    dotsContainer.appendChild(dot);
+                });
+
+                // Add hover events
+                this.container.addEventListener('mouseenter', () => this.stopAutoPlay());
+                this.container.addEventListener('mouseleave', () => this.startAutoPlay());
+            }
+
+            goToSlide(index) {
+                const slides = this.container.querySelectorAll('.carousel-slide');
+                const dots = this.container.querySelectorAll('.carousel-dot');
+
+                slides[this.currentIndex].classList.remove('active');
+                dots[this.currentIndex].classList.remove('active');
+
+                this.currentIndex = index;
+
+                slides[this.currentIndex].classList.add('active');
+                dots[this.currentIndex].classList.add('active');
+            }
+
+            nextSlide() {
+                const nextIndex = this.currentIndex === this.images.length - 1 ? 0 : this.currentIndex + 1;
+                this.goToSlide(nextIndex);
+            }
+
+            previousSlide() {
+                const prevIndex = this.currentIndex === 0 ? this.images.length - 1 : this.currentIndex - 1;
+                this.goToSlide(prevIndex);
+            }
+
+            startAutoPlay() {
+                if (this.autoPlayInterval) clearInterval(this.autoPlayInterval);
+                
+                this.autoPlayInterval = setInterval(() => {
+                    this.nextSlide();
+                }, 5000);
+                
+                this.isPlaying = true;
+            }
+
+            stopAutoPlay() {
+                if (this.autoPlayInterval) {
+                    clearInterval(this.autoPlayInterval);
+                    this.autoPlayInterval = null;
+                }
+                this.isPlaying = false;
+            }
+        }
+
+        // ARTICLE CARD JAVASCRIPT
+        class ArticleCard {
+            constructor() {
+                this.sampleArticles = this.getSampleArticles();
+            }
+
+            getSampleArticles() {
+                return [
+                    {
+                        title: 'Sunseeker 65 Sport: The Ultimate Luxury Yacht Experience',
+                        excerpt: 'Discover the Sunseeker 65 Sport yacht - where British craftsmanship meets cutting-edge technology.',
+                        image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop',
+                        category: 'luxury',
+                        author: 'Harshit Srinivas',
+                        readingTime: 5,
+                        date: '2025-09-05'
+                    },
+                    {
+                        title: 'The Art of Double Wristing: Why Two Watches Are Better Than One',
+                        excerpt: 'In todays digital era, the practice of double wristing is becoming the new normal among fashion-forward individuals.',
+                        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop',
+                        category: 'technology',
+                        author: 'Krishna Mohod',
+                        readingTime: 4,
+                        date: '2025-09-05'
+                    },
+                    {
+                        title: 'When In France: Ultimate Travel Destinations',
+                        excerpt: 'Summer in Paris! Sounds dreamy, right? Discover multiple tourist destinations in the city of love.',
+                        image: 'https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=400&h=300&fit=crop',
+                        category: 'travel',
+                        author: 'Amisha Shirgave',
+                        readingTime: 6,
+                        date: '2025-09-04'
+                    }
+                ];
+            }
+
+            createCard(article, layout = 'vertical') {
+                const card = document.createElement('div');
+                card.className = `article-card ${layout === 'horizontal' ? 'horizontal' : ''}`;
+                
+                const categoryClass = `category-${article.category}`;
+                const formattedDate = new Date(article.date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+
+                card.innerHTML = `
+                    <div class="article-image-container">
+                        ${article.image ? 
+                            `<img src="${article.image}" alt="${article.title}" class="article-image">` :
+                            `<div class="article-placeholder">
+                                <svg width="48" height="48" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>`
+                        }
+                        <div class="category-badge ${categoryClass}">
+                            ${article.category}
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <h3 class="article-title">${article.title}</h3>
+                        <p class="article-excerpt">${article.excerpt}</p>
+                        <div class="article-meta">
+                            <div class="article-meta-left">
+                                <span class="article-author">${article.author}</span>
+                                <span class="reading-time">
+                                    ⏱ ${article.readingTime} min read
+                                </span>
+                            </div>
+                            <span class="article-date">${formattedDate}</span>
+                        </div>
+                    </div>
+                `;
+
+                // Add click handler
+                card.addEventListener('click', () => {
+                    console.log('Card clicked:', article.title);
+                    // You can add navigation logic here
+                });
+
+                return card;
+            }
+
+            renderCards() {
+                // Render vertical cards
+                const verticalContainer = document.getElementById('verticalCards');
+                this.sampleArticles.forEach(article => {
+                    verticalContainer.appendChild(this.createCard(article, 'vertical'));
+                });
+
+                // Render horizontal cards
+                const horizontalContainer = document.getElementById('horizontalCards');
+                this.sampleArticles.forEach(article => {
+                    horizontalContainer.appendChild(this.createCard(article, 'horizontal'));
+                });
+            }
+        }
+
+        // Global functions for carousel navigation
+        let carousel;
+
+        function nextSlide() {
+            carousel.nextSlide();
+        }
+
+        function previousSlide() {
+            carousel.previousSlide();
+        }
+
+        // Initialize components when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize carousel
+            carousel = new ImageCarousel('carousel');
+            
+            // Initialize article cards
+            const articleCard = new ArticleCard();
+            articleCard.renderCards();
+        });
+    </script>
+</body>
+</html>
