@@ -13,6 +13,7 @@ const HomePage = () => {
   const getArticleRoute = (article) => {
     const slug = article.slug;
     // Use dedicated routes for our integrated articles
+    if (slug === 'atlantis-the-palm-dubai') return '/atlantis-the-palm-dubai';
     if (slug === 'celini-food-review-mumbai') return '/celini-food-review-mumbai';
     if (slug === 'scottish-leader-whiskey-review') return '/scottish-leader-whiskey-review';
     if (slug === 'when-in-france-travel-destinations') return '/when-in-france-travel-destinations';
@@ -20,9 +21,8 @@ const HomePage = () => {
     if (slug === 'perfect-suit-guide-men-corporate-dressing') return '/perfect-suit-guide-men-corporate-dressing';
     if (slug === 'oscars-2022-best-dressed-fashion-red-carpet') return '/oscars-2022-best-dressed-fashion-red-carpet';
     if (slug === 'sunseeker-65-sport-luxury-yacht-review') return '/sunseeker-65-sport-luxury-yacht-review';
+    if (slug === 'double-wristing-smartwatch-traditional-watch-trend') return '/double-wristing-smartwatch-traditional-watch-trend';
     if (slug === 'aastha-gill-buzz-queen-bollywood-singer-interview') return '/aastha-gill-buzz-queen-bollywood-singer-interview';
-    if (slug === 'testing-the-future-of-technology-test') return '/testing-the-future-of-technology-test';
-    if (slug === 'ai-transforming-life') return '/ai-transforming-life';
     return `/article/${slug}`;
   };
 
