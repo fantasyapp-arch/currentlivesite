@@ -168,7 +168,7 @@ const ArticlePage = () => {
   const isLocked = displayArticle?.is_locked || (displayArticle?.is_premium && !canReadPremium);
 
   const openMagazineReader = () => {
-    if (allArticles && allArticles.length > 0) {
+    if (Array.isArray(allArticles) && allArticles.length > 0) {
       // Find current article's index and create a magazine starting from that article
       const currentIndex = allArticles.findIndex(a => a.slug === displayArticle.slug || a.id === displayArticle.id);
       const magazineArticles = currentIndex >= 0 ? 
