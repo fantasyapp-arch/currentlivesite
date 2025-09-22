@@ -50,39 +50,7 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* PROMOTIONAL BANNER - Under Navigation Like Your Live Site */}
-      <section className="border-t border-b border-black bg-gray-50 py-4">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
-            {/* Magazine Cover Image */}
-            <div className="flex-shrink-0 order-1 md:order-1">
-              <img
-                src="https://customer-assets.emergentagent.com/job_content-phoenix/artifacts/2d7la0nv_Untitled%20design-25.png"
-                alt="Just Urbane Digital Magazine - Tapan Singhel Cover"
-                className="h-16 w-12 object-cover rounded shadow-sm"
-                onError={(e) => {
-                  e.target.src = 'uploads/media/images/b03db7bc-c2e8-4eef-962b-0603666983e6_cover.jpg';
-                }}
-              />
-            </div>
-            {/* Promotional Text */}
-            <div className="text-center order-2 md:order-2">
-              <p className="text-base md:text-lg font-bold text-gray-900">
-                Limited Time Offer! Get our Digital Magazine for just ₹499
-              </p>
-            </div>
-            {/* CTA Button */}
-            <div className="flex-shrink-0 order-3 md:order-3">
-              <Link
-                to="/pricing"
-                className="bg-gray-900 text-white px-6 py-2 rounded-lg hover:bg-gray-800 transition-colors font-semibold text-sm"
-              >
-                Subscribe Now
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+
 
       {/* HERO SECTION - Exactly like your live site */}
       {heroArticle && (
