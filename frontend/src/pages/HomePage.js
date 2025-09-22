@@ -458,22 +458,18 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* NEWSLETTER SECTION - Exactly like your live site */}
-      <section className="bg-white py-16 border-t border-gray-200">
+      {/* NEWSLETTER SECTION */}
+      <section className="py-16 bg-gray-900 text-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">
-            Stay Updated with Just Urbane
-          </h2>
-          <p className="text-xl text-gray-600 mb-8">
-            Get the latest in luxury lifestyle, fashion, and culture delivered to your inbox
-          </p>
-          <div className="flex max-w-md mx-auto">
-            <input 
+          <h2 className="text-3xl font-serif font-bold mb-4">Stay Updated with Just Urbane</h2>
+          <p className="text-gray-300 mb-8">Get the latest in luxury lifestyle, fashion, and culture delivered to your inbox</p>
+          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input
               type="email"
-              placeholder="Enter your email address"
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+              placeholder="Enter your email"
+              className="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-white"
             />
-            <button className="bg-gray-900 text-white px-6 py-3 rounded-r-lg hover:bg-gray-800 transition-colors font-semibold">
+            <button className="bg-white text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
               Subscribe
             </button>
           </div>
