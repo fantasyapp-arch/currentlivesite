@@ -726,7 +726,7 @@ async def get_magazine(magazine_id: str):
         try:
             if ObjectId.is_valid(magazine_id):
                 query_conditions.append({"_id": ObjectId(magazine_id)})
-        except:
+        except Exception:
             pass
         
         magazine = db.magazine_issues.find_one({"$or": query_conditions})
@@ -735,7 +735,7 @@ async def get_magazine(magazine_id: str):
         return prepare_item_response(magazine)
     except HTTPException:
         raise
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Failed to fetch magazine")
 
 if __name__ == "__main__":
