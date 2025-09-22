@@ -235,7 +235,7 @@ const HomePage = () => {
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Travel</h2>
               <p className="text-gray-600 text-lg">Premium destinations and luxury experiences</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {travelArticles.slice(0, 4).map((article, index) => (
                 <motion.article
                   key={article.id}
@@ -341,7 +341,7 @@ const HomePage = () => {
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Food & Lifestyle</h2>
               <p className="text-gray-600 text-lg">Culinary experiences and luxury dining</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {foodArticles.slice(0, 4).map((article, index) => (
                 <motion.article
                   key={article.id}
