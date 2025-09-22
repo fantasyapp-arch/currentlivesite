@@ -233,41 +233,41 @@ const HomePage = () => {
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Travel</h2>
               <p className="text-gray-600 text-lg">Premium destinations and luxury experiences</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {travelArticles.slice(0, 3).map((article, index) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {travelArticles.slice(0, 4).map((article, index) => (
                 <motion.article
                   key={article.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                  className="bg-white overflow-hidden hover:shadow-lg transition-all duration-300 group"
                 >
                   <Link to={getArticleRoute(article)} className="block">
                     <div className="relative">
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
-                          e.target.src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=600&fit=crop&crop=faces,center&auto=format&q=80';
+                          e.target.src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
                       />
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                      <div className="absolute top-2 left-2">
+                        <span className="bg-black text-white px-2 py-1 text-xs font-medium uppercase tracking-wide">
                           {article.subcategory}
                         </span>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-2xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                    <div className="p-3">
+                      <h3 className="text-sm font-serif font-bold text-gray-900 mb-2 group-hover:text-gray-600 transition-colors line-clamp-2">
                         {article.title}
                       </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.body.substring(0, 150)}...
+                      <p className="text-gray-600 text-xs mb-2 leading-relaxed line-clamp-2">
+                        {article.body.substring(0, 80)}...
                       </p>
-                      <div className="flex items-center justify-between text-sm text-gray-500">
+                      <div className="flex items-center justify-between text-xs text-gray-500">
                         <span>{article.author_name}</span>
-                        <span>{article.reading_time} min read</span>
+                        <span>{article.reading_time} min</span>
                       </div>
                     </div>
                   </Link>
