@@ -50,7 +50,7 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* PROMOTIONAL BANNER - Like GQ */}
+      {/* PROMOTIONAL BANNER - Under Navigation Like Your Live Site */}
       <section className="border-t border-b border-black bg-gray-50 py-4">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
@@ -61,7 +61,6 @@ const HomePage = () => {
                 alt="Just Urbane Digital Magazine - Tapan Singhel Cover"
                 className="h-16 w-12 object-cover rounded shadow-sm"
                 onError={(e) => {
-                  // Fallback to local uploads if available
                   e.target.src = 'uploads/media/images/b03db7bc-c2e8-4eef-962b-0603666983e6_cover.jpg';
                 }}
               />
@@ -85,7 +84,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION - Exactly like your live site */}
       {heroArticle && (
         <section className="relative bg-white">
           <div className="max-w-6xl mx-auto px-6 py-12">
@@ -98,7 +97,7 @@ const HomePage = () => {
                 className="space-y-6"
               >
                 <div className="inline-block bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium uppercase tracking-wide">
-                  {heroArticle.category}
+                  {heroArticle.subcategory || heroArticle.category}
                 </div>
                 <h1 className="text-4xl lg:text-5xl font-serif font-bold text-gray-900 leading-tight">
                   {heroArticle.title}
@@ -150,7 +149,7 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* FASHION SECTION */}
+      {/* FASHION SECTION - Exactly like your live site */}
       {fashionArticles.length > 0 && (
         <section className="bg-gray-50 py-16">
           <div className="max-w-6xl mx-auto px-6">
@@ -178,9 +177,9 @@ const HomePage = () => {
                           e.target.src = 'https://images.unsplash.com/photo-1613909671501-f9678ffc1d33?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
                         }}
                       />
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-gray-800 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
-                          {article.subcategory || article.category}
+                      <div className="absolute bottom-4 left-4">
+                        <span className="bg-gray-800 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || 'fashion'}
                         </span>
                       </div>
                     </div>
@@ -188,8 +187,8 @@ const HomePage = () => {
                       <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
                         {article.title}
                       </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      <p className="text-gray-600 mb-4 leading-relaxed text-sm">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 120) + '...')}
                       </p>
                       <div className="flex items-center justify-between text-sm text-gray-500">
                         <span>{article.author_name}</span>
@@ -204,7 +203,7 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* TECHNOLOGY SECTION */}
+      {/* TECHNOLOGY SECTION - Exactly like your live site */}
       {technologyArticles.length > 0 && (
         <section className="bg-white py-16">
           <div className="max-w-6xl mx-auto px-6">
@@ -217,10 +216,10 @@ const HomePage = () => {
               {technologyArticles.slice(0, 2).map((article, index) => (
                 <motion.article 
                   key={article.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
                 >
                   <Link to={getArticleRoute(article)} className="block">
                     <div className="relative">
@@ -232,9 +231,9 @@ const HomePage = () => {
                           e.target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
                         }}
                       />
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
-                          {article.subcategory || article.category}
+                      <div className="absolute bottom-4 left-4">
+                        <span className="bg-blue-600 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || 'technology'}
                         </span>
                       </div>
                     </div>
@@ -242,8 +241,8 @@ const HomePage = () => {
                       <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
                         {article.title}
                       </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      <p className="text-gray-600 mb-4 leading-relaxed text-sm">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 120) + '...')}
                       </p>
                       <div className="flex items-center justify-between text-sm text-gray-500">
                         <span>{article.author_name}</span>
@@ -258,7 +257,7 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* TRAVEL SECTION */}
+      {/* TRAVEL SECTION - Exactly like your live site */}
       {travelArticles.length > 0 && (
         <section className="bg-gray-50 py-16">
           <div className="max-w-6xl mx-auto px-6">
@@ -273,7 +272,7 @@ const HomePage = () => {
                   key={article.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
                   className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
                 >
                   <Link to={getArticleRoute(article)} className="block">
@@ -281,23 +280,23 @@ const HomePage = () => {
                       <img 
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
                         }}
                       />
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-green-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
-                          {article.subcategory || article.category}
+                      <div className="absolute bottom-4 left-4">
+                        <span className="bg-green-600 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || 'travel'}
                         </span>
                       </div>
                     </div>
                     <div className="p-6">
-                      <h3 className="text-2xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
                         {article.title}
                       </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      <p className="text-gray-600 mb-4 leading-relaxed text-sm">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 120) + '...')}
                       </p>
                       <div className="flex items-center justify-between text-sm text-gray-500">
                         <span>{article.author_name}</span>
@@ -312,7 +311,7 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* PEOPLE SECTION */}
+      {/* PEOPLE SECTION - Exactly like your live site */}
       {peopleArticles.length > 0 && (
         <section className="bg-white py-16">
           <div className="max-w-6xl mx-auto px-6">
@@ -328,62 +327,6 @@ const HomePage = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
-                >
-                  <Link to={getArticleRoute(article)} className="block">
-                    <div className="md:flex">
-                      <div className="md:w-1/2">
-                        <img 
-                          src={article.hero_image}
-                          alt={article.title}
-                          className="w-full h-64 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          onError={(e) => {
-                            e.target.src = 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
-                          }}
-                        />
-                      </div>
-                      <div className="md:w-1/2 p-8">
-                        <div className="mb-4">
-                          <span className="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
-                            {article.subcategory || article.category}
-                          </span>
-                        </div>
-                        <h3 className="text-2xl font-serif font-bold text-gray-900 mb-4 group-hover:text-gray-600 transition-colors">
-                          {article.title}
-                        </h3>
-                        <p className="text-gray-600 mb-6 leading-relaxed">
-                          {article.summary || article.dek || (article.body && article.body.substring(0, 200) + '...')}
-                        </p>
-                        <div className="flex items-center justify-between text-sm text-gray-500">
-                          <span>{article.author_name}</span>
-                          <span>{formatDateShort(article.published_at)}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* FOOD & LIFESTYLE SECTION */}
-      {foodArticles.length > 0 && (
-        <section className="bg-gray-50 py-16">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="mb-12">
-              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Food & Lifestyle</h2>
-              <p className="text-gray-600 text-lg">Culinary experiences and luxury dining</p>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-8">
-              {foodArticles.slice(0, 2).map((article, index) => (
-                <motion.article 
-                  key={article.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
                   className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
                 >
                   <Link to={getArticleRoute(article)} className="block">
@@ -391,23 +334,23 @@ const HomePage = () => {
                       <img 
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                         onError={(e) => {
-                          e.target.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                          e.target.src = 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
                         }}
                       />
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
-                          {article.subcategory || article.category}
+                      <div className="absolute bottom-4 left-4">
+                        <span className="bg-purple-600 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || 'people'}
                         </span>
                       </div>
                     </div>
                     <div className="p-6">
-                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                      <h3 className="text-2xl font-serif font-bold text-gray-900 mb-4 group-hover:text-gray-600 transition-colors">
                         {article.title}
                       </h3>
                       <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 200) + '...')}
                       </p>
                       <div className="flex items-center justify-between text-sm text-gray-500">
                         <span>{article.author_name}</span>
@@ -422,7 +365,61 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* FEATURED STORIES SECTION */}
+      {/* FOOD & LIFESTYLE SECTION - Exactly like your live site */}
+      {foodArticles.length > 0 && (
+        <section className="bg-gray-50 py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Food & Lifestyle</h2>
+              <p className="text-gray-600 text-lg">Culinary experiences and luxury dining</p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              {foodArticles.slice(0, 2).map((article, index) => (
+                <motion.article 
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                >
+                  <Link to={getArticleRoute(article)} className="block">
+                    <div className="relative">
+                      <img 
+                        src={article.hero_image}
+                        alt={article.title}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          e.target.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                        }}
+                      />
+                      <div className="absolute bottom-4 left-4">
+                        <span className="bg-orange-600 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || 'food'}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 leading-relaxed text-sm">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 120) + '...')}
+                      </p>
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <span>{article.author_name}</span>
+                        <span>{formatDateShort(article.published_at)}</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* FEATURED STORIES SECTION - Exactly like your live site */}
       <section className="bg-gray-900 py-16">
         <div className="max-w-6xl mx-auto px-6">
           <div className="mb-12">
@@ -470,7 +467,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* NEWSLETTER SECTION */}
+      {/* NEWSLETTER SECTION - Exactly like your live site */}
       <section className="bg-white py-16 border-t border-gray-200">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">
