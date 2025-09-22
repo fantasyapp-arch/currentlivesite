@@ -642,8 +642,8 @@ async def get_articles(
 
 @app.get("/api/articles/{article_id}")
 async def get_article(article_id: str):
-    # Try to find by custom id field first, then by slug, then by ObjectId
-    query_conditions = [{"id": article_id}, {"slug": article_id}]
+    # Try to find by custom id field first, then by slug, then by _id (string), then by ObjectId
+    query_conditions = [{"id": article_id}, {"slug": article_id}, {"_id": article_id}]
     
     # Also try to find by ObjectId if the article_id looks like one
     try:
