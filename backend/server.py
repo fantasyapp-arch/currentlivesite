@@ -710,33 +710,33 @@ async def get_authors():
 async def get_magazines():
     """Get all magazine issues"""
     try:
-        magazines = await db.magazine_issues.find().sort("publication_date", -1).to_list(length=None)
-        return magazines
+        magazines = list(db.magazine_issues.find().sort("publication_date", -1))
+        return prepare_list_response(magazines)
     except Exception as e:
-        logger.error(f"Error fetching magazines: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch magazines")
 
 @app.get("/api/magazines/{magazine_id}")
 async def get_magazine(magazine_id: str):
     """Get a specific magazine by ID"""
     try:
-        magazine = await db.magazine_issues.find_one({"_id": magazine_id})
+        # Try to find by custom id field first, then by _id (string), then by ObjectId
+        query_conditions = [{"id": magazine_id}, {"_id": magazine_id}]
+        
+        # Also try to find by ObjectId if the magazine_id looks like one
+        try:
+            if ObjectId.is_valid(magazine_id):
+                query_conditions.append({"_id": ObjectId(magazine_id)})
+        except:
+            pass
+        
+        magazine = db.magazine_issues.find_one({"$or": query_conditions})
         if not magazine:
             raise HTTPException(status_code=404, detail="Magazine not found")
-        return magazine
+        return prepare_item_response(magazine)
+    except HTTPException:
+        raise
     except Exception as e:
-        logger.error(f"Error fetching magazine {magazine_id}: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch magazine")
-
-@app.get("/api/categories")
-async def get_categories():
-    """Get all categories"""
-    try:
-        categories = await db.categories.find().sort("name", 1).to_list(length=None)
-        return categories
-    except Exception as e:
-        logger.error(f"Error fetching categories: {e}")
-        raise HTTPException(status_code=500, detail="Failed to fetch categories")
 
 if __name__ == "__main__":
     import uvicorn
