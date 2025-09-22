@@ -210,7 +210,7 @@ const ReviewsPage = () => {
         <img
           src={review.images[0]}
           alt={review.product}
-          className="w-full h-48 object-cover"
+          className="w-full h-48 object-contain bg-gray-50"
           onError={(e) => {
             e.target.src = '/placeholder-product.jpg';
           }}
