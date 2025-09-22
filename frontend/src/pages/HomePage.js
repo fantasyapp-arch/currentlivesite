@@ -286,39 +286,39 @@ const HomePage = () => {
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">People</h2>
               <p className="text-gray-600 text-lg">Exclusive interviews and celebrity profiles</p>
             </div>
-            <div className="grid md:grid-cols-2 gap-8">
-              {peopleArticles.slice(0, 2).map((article, index) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {peopleArticles.slice(0, 3).map((article, index) => (
                 <motion.article
                   key={article.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
+                  className="bg-white border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300 group"
                 >
                   <Link to={getArticleRoute(article)}>
                     <div className="relative">
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
-                          e.target.src = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=faces,center&auto=format&q=80';
+                          e.target.src = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
                       />
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                      <div className="absolute top-2 left-2">
+                        <span className="bg-black text-white px-2 py-1 text-xs font-medium uppercase tracking-wide">
                           {article.subcategory}
                         </span>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                    <div className="p-3">
+                      <h3 className="text-sm font-serif font-bold text-gray-900 mb-2 group-hover:text-gray-600 transition-colors line-clamp-2">
                         {article.title}
                       </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.body.substring(0, 150)}...
+                      <p className="text-gray-600 text-xs mb-2 leading-relaxed line-clamp-2">
+                        {article.body.substring(0, 80)}...
                       </p>
-                      <div className="flex items-center justify-between text-sm text-gray-500">
+                      <div className="flex items-center justify-between text-xs text-gray-500">
                         <span>{article.author_name}</span>
                         <span>{formatDateShort(article.published_at)}</span>
                       </div>
