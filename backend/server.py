@@ -642,8 +642,18 @@ async def get_articles(
 
 @app.get("/api/articles/{article_id}")
 async def get_article(article_id: str):
-    # Try to find by _id first, then by slug
-    article = db.articles.find_one({"$or": [{"_id": article_id}, {"slug": article_id}]})
+    # Try to find by custom id field first, then by slug, then by ObjectId
+    query_conditions = [{"id": article_id}, {"slug": article_id}]
+    
+    # Also try to find by ObjectId if the article_id looks like one
+    try:
+        from bson import ObjectId
+        if ObjectId.is_valid(article_id):
+            query_conditions.append({"_id": ObjectId(article_id)})
+    except:
+        pass
+    
+    article = db.articles.find_one({"$or": query_conditions})
     if not article:
         raise HTTPException(status_code=404, detail="Article not found")
     
