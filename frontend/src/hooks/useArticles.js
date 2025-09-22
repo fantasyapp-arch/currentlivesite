@@ -86,7 +86,7 @@ export const usePremiumArticles = (params = {}) => {
     ['articles', 'premium', params],
     () => articlesApi.getPremium(params),
     {
-      select: (data) => data, // API returns data directly, not wrapped
+      select: (response) => response.data, // Extract data from axios response
       staleTime: 5 * 60 * 1000, // 5 minutes
     }
   );
