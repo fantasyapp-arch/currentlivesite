@@ -50,36 +50,103 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* PROMOTIONAL BANNER - Under Navigation Like Your Live Site */}
-      <section className="border-t border-b border-black bg-gray-50 py-4">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
-            {/* Magazine Cover Image */}
-            <div className="flex-shrink-0 order-1 md:order-1">
-              <img
-                src="https://customer-assets.emergentagent.com/job_content-phoenix/artifacts/2d7la0nv_Untitled%20design-25.png"
-                alt="Just Urbane Digital Magazine - Tapan Singhel Cover"
-                className="h-16 w-12 object-cover rounded shadow-sm"
-                onError={(e) => {
-                  e.target.src = 'uploads/media/images/b03db7bc-c2e8-4eef-962b-0603666983e6_cover.jpg';
-                }}
-              />
+      {/* IMAGE CAROUSEL */}
+      <section className="relative bg-white">
+        <div className="relative h-96 overflow-hidden">
+          <div className="carousel-container relative w-full h-full">
+            {/* Carousel slides */}
+            <div className="carousel-track flex transition-transform duration-500 ease-in-out h-full">
+              {/* Slide 1 - Luxury Lifestyle */}
+              <div className="carousel-slide flex-shrink-0 w-full h-full relative">
+                <img
+                  src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&h=400&fit=crop&crop=center&auto=format&q=90"
+                  alt="Luxury Lifestyle"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <h3 className="text-white text-2xl font-serif font-bold mb-2">Luxury Living</h3>
+                  <p className="text-white/90 text-lg">Experience the finest in modern luxury</p>
+                </div>
+              </div>
+              
+              {/* Slide 2 - Fashion */}
+              <div className="carousel-slide flex-shrink-0 w-full h-full relative">
+                <img
+                  src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=400&fit=crop&crop=center&auto=format&q=90"
+                  alt="Fashion & Style"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <h3 className="text-white text-2xl font-serif font-bold mb-2">Fashion Forward</h3>
+                  <p className="text-white/90 text-lg">Discover the latest in high-end fashion</p>
+                </div>
+              </div>
+              
+              {/* Slide 3 - Technology */}
+              <div className="carousel-slide flex-shrink-0 w-full h-full relative">
+                <img
+                  src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1920&h=400&fit=crop&crop=center&auto=format&q=90"
+                  alt="Premium Technology"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <h3 className="text-white text-2xl font-serif font-bold mb-2">Tech Innovation</h3>
+                  <p className="text-white/90 text-lg">Cutting-edge technology meets luxury</p>
+                </div>
+              </div>
+              
+              {/* Slide 4 - Travel */}
+              <div className="carousel-slide flex-shrink-0 w-full h-full relative">
+                <img
+                  src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&h=400&fit=crop&crop=center&auto=format&q=90"
+                  alt="Luxury Travel"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <h3 className="text-white text-2xl font-serif font-bold mb-2">Exclusive Destinations</h3>
+                  <p className="text-white/90 text-lg">Journey to the world's most luxurious places</p>
+                </div>
+              </div>
+              
+              {/* Slide 5 - Automotive */}
+              <div className="carousel-slide flex-shrink-0 w-full h-full relative">
+                <img
+                  src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&h=400&fit=crop&crop=center&auto=format&q=90"
+                  alt="Luxury Automotive"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <h3 className="text-white text-2xl font-serif font-bold mb-2">Automotive Excellence</h3>
+                  <p className="text-white/90 text-lg">Precision engineering meets luxury design</p>
+                </div>
+              </div>
             </div>
-            {/* Promotional Text */}
-            <div className="text-center order-2 md:order-2">
-              <p className="text-base md:text-lg font-bold text-gray-900">
-                Limited Time Offer! Get our Digital Magazine for just ₹499
-              </p>
+            
+            {/* Navigation dots */}
+            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+              <button className="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-80 transition-all"></button>
+              <button className="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-80 transition-all"></button>
+              <button className="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-80 transition-all"></button>
+              <button className="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-80 transition-all"></button>
+              <button className="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-80 transition-all"></button>
             </div>
-            {/* CTA Button */}
-            <div className="flex-shrink-0 order-3 md:order-3">
-              <Link
-                to="/pricing"
-                className="bg-black text-white px-6 md:px-8 py-2 md:py-3 font-bold text-sm tracking-wide hover:bg-gray-800 transition-colors inline-block"
-              >
-                BUY NOW!
-              </Link>
-            </div>
+            
+            {/* Navigation arrows */}
+            <button className="carousel-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 hover:bg-opacity-70 text-white p-2 rounded-full transition-all">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button className="carousel-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 hover:bg-opacity-70 text-white p-2 rounded-full transition-all">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>
