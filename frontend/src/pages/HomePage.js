@@ -26,16 +26,13 @@ const HomePage = () => {
     return `/article/${slug}`;
   };
 
-  // Filter articles by category - matching your live website categories
+  // Filter articles by category
   const fashionArticles = articles.filter(article => article.category === 'fashion');
   const technologyArticles = articles.filter(article => article.category === 'technology');
   const travelArticles = articles.filter(article => article.category === 'travel');
   const peopleArticles = articles.filter(article => article.category === 'people');
-  const foodArticles = articles.filter(article => article.category === 'food');
   const luxuryArticles = articles.filter(article => article.category === 'luxury');
-  
-  // Get featured articles
-  const featuredArticles = articles.filter(article => article.featured === true);
+  const foodArticles = articles.filter(article => article.category === 'food');
 
   // Select hero article (Sunseeker yacht as in your live website)
   const heroArticle = luxuryArticles.find(article => article.slug?.includes('sunseeker')) || luxuryArticles[0] || articles[0];
