@@ -62,9 +62,16 @@ const queryClient = new QueryClient({
 
 // Layout component
 function Layout() {
+  const [showOfferBanner, setShowOfferBanner] = React.useState(true);
+
+  const handleCloseOfferBanner = () => {
+    setShowOfferBanner(false);
+  };
+
   return (
     <div className="App min-h-screen bg-gray-50">
       <ScrollToTop />
+      <OfferBanner isVisible={showOfferBanner} onClose={handleCloseOfferBanner} />
       <Header />
 
       <main className="flex-1">
