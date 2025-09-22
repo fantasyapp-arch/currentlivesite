@@ -141,9 +141,9 @@ const HomePage = () => {
                 <img 
                   src={heroArticle.hero_image}
                   alt={heroArticle.title}
-                  className="w-full h-96 lg:h-[500px] object-cover rounded-lg shadow-lg"
+                  className="w-full h-[400px] lg:h-[500px] object-cover rounded-lg shadow-lg"
                   onError={(e) => {
-                    e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+                    e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?w=1920&h=1080&fit=crop&crop=faces,center&auto=format&q=90';
                   }}
                 />
               </motion.div>
