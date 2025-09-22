@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 
 class PremiumPricingTester:
-    def __init__(self, base_url: str = "https://just-urbane-sync.preview.emergentagent.com"):
+    def __init__(self, base_url: str = "https://content-rescue.preview.emergentagent.com"):
         self.base_url = base_url
         self.session = requests.Session()
         self.auth_token = None
