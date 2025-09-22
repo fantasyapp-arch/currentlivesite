@@ -138,7 +138,7 @@ const FeaturedMagazineCover = ({ issue, onReadClick, canRead }) => {
                     <img 
                       src={article.hero_image} 
                       alt={article.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain bg-gray-50"
                       onError={(e) => {
                         e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop';
                       }}
