@@ -88,7 +88,7 @@ const ImageCarousel = () => {
                   <img
                     src={slide.image}
                     alt={slide.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                    className="w-full h-full object-contain bg-gray-100 transition-transform duration-700 hover:scale-105"
                   />
                   
                   {/* Premium content overlay */}
