@@ -50,7 +50,7 @@ const FranceTravelPage = () => {
         <img 
           src={article.heroImage}
           alt="Paris, France - Iconic city view showcasing the beauty and elegance of French architecture"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-gray-50"
         />
       </div>
 
@@ -136,7 +136,7 @@ const FranceTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/flk6kpul_corsica.jpg"
               alt="Corsica, France - Spectacular coastal scenery with crystal blue waters, rugged cliffs, and picturesque Mediterranean landscape"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Corsica's spectacular coastal scenery with 1,000 kilometres of lovely blue shoreline perfect for snorkelling and scuba diving
@@ -156,7 +156,7 @@ const FranceTravelPage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/bmn4zpsi_corsica%20%282%29.jpg"
                 alt="Corsica coastal beauty - pristine beaches and dramatic cliffs meeting the Mediterranean Sea"
-                className="w-full h-48 sm:h-64 object-cover rounded-lg shadow-lg"
+                className="w-full h-48 sm:h-64 object-contain bg-gray-50 rounded-lg shadow-lg"
               />
               <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
                 Corsica's pristine beaches and dramatic coastal formations
@@ -166,7 +166,7 @@ const FranceTravelPage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/o978n16c_Corsica%20%283%29.jpg"
                 alt="Corsica wilderness and natural landscapes showcasing the island's untamed beauty"
-                className="w-full h-48 sm:h-64 object-cover rounded-lg shadow-lg"
+                className="w-full h-48 sm:h-64 object-contain bg-gray-50 rounded-lg shadow-lg"
               />
               <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
                 The untamed wilderness and natural beauty of Corsica's interior
@@ -190,7 +190,7 @@ const FranceTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/wn9rzw2p_Paris.jpg"
               alt="Paris, France - Iconic Parisian architecture and city views showcasing the elegant urban landscape"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               The timeless elegance of Parisian architecture and urban sophistication
@@ -217,7 +217,7 @@ const FranceTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/lyt2pdxx_Lavender%202.jpg"
               alt="Provence, France - Endless lavender fields stretching across the countryside in beautiful purple waves"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               The enchanting lavender fields of Provence - a fragrant paradise that inspires artists and soothes the soul
@@ -232,7 +232,7 @@ const FranceTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/3emjw578_St.%20Micheal.jpg"
               alt="Mont Saint-Michel, France - Magnificent medieval abbey and village rising from tidal waters, UNESCO World Heritage Site"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Mont Saint-Michel, the magnificent island village that inspired Disney's Tangled, now a UNESCO World Heritage Site
@@ -255,7 +255,7 @@ const FranceTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/97rlqsxn_Loire%20valley%202.jpg"
               alt="Loire Valley, France - The Garden of France with magnificent châteaux, vineyards, and renaissance architecture"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Loire Valley - The "Garden of France" with its magnificent châteaux, vineyards, and Renaissance architecture
@@ -278,7 +278,7 @@ const FranceTravelPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_urbane-articles/artifacts/99v653zg_Strasbourg.jpg"
               alt="Strasbourg, France - Historic city center with Gothic cathedral, European Parliament seat at the meeting point of France and Germany"
-              className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-48 sm:h-64 md:h-96 object-contain bg-gray-50 rounded-lg shadow-lg"
             />
             <figcaption className="text-sm text-gray-600 mt-3 text-center italic px-2">
               Strasbourg - Meeting point between France and Germany, home to the European Parliament and stunning Gothic cathedral
