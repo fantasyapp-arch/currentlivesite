@@ -431,7 +431,7 @@ const ArticlePage = () => {
         articles={allArticles}
         isOpen={isReaderOpen}
         onClose={closeMagazineReader}
-        initialPageIndex={allArticles ? allArticles.findIndex(a => a.slug === article.slug || a.id === article.id) * 2 + 1 : 0}
+        initialPageIndex={Array.isArray(allArticles) && allArticles.length > 0 ? allArticles.findIndex(a => a.slug === article?.slug || a.id === article?.id) * 2 + 1 : 0}
       />
     </div>
   );
