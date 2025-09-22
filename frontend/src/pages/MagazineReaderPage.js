@@ -1,613 +1,254 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Crown } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { Link } from 'react-router-dom';
-import parseMagazineContent from '../components/MagazineContentParser';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { 
+  ArrowLeft, 
+  ZoomIn, 
+  ZoomOut, 
+  RotateCw, 
+  Download, 
+  ChevronLeft, 
+  ChevronRight,
+  Maximize,
+  X
+} from 'lucide-react';
 
 const MagazineReaderPage = () => {
+  const { magazineId } = useParams();
   const navigate = useNavigate();
-  const [currentPage, setCurrentPage] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
-  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
-  const [isFlipping, setIsFlipping] = useState(false);
-  const { user, isAuthenticated } = useAuth();
-
-  const canReadPremium = isAuthenticated && user?.is_premium && user?.subscription_status === 'active';
-  const FREE_PREVIEW_PAGES = 3;
-
-  const pages = parseMagazineContent();
+  const [magazine, setMagazine] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [zoom, setZoom] = useState(1);
+  const [rotation, setRotation] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
-    if (pages && Array.isArray(pages)) {
-      setTotalPages(pages.length);
-    }
-  }, [pages]);
+    fetchMagazine();
+  }, [magazineId]);
 
-  // Keyboard Navigation Support
-  useEffect(() => {
-    const handleKeyPress = (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') {
-        e.preventDefault();
-        nextPage();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        prevPage();
-      } else if (e.key === 'Escape') {
-        closeReader();
+  const fetchMagazine = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/magazines/${magazineId}`);
+      if (response.ok) {
+        const data = await response.json();
+        setMagazine(data);
       }
-    };
-
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [currentPage, totalPages, canReadPremium]);
-
-  // Touch/Swipe Gesture Support
-  useEffect(() => {
-    let startX = 0;
-    let startY = 0;
-
-    const handleTouchStart = (e) => {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-    };
-
-    const handleTouchEnd = (e) => {
-      const endX = e.changedTouches[0].clientX;
-      const endY = e.changedTouches[0].clientY;
-      const diffX = startX - endX;
-      const diffY = startY - endY;
-
-      // Only respond to horizontal swipes (not vertical scrolling)
-      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-        if (diffX > 0) {
-          // Swipe left - next page
-          nextPage();
-        } else {
-          // Swipe right - previous page
-          prevPage();
-        }
-      }
-    };
-
-    const container = document.querySelector('.magazine-container');
-    if (container) {
-      container.addEventListener('touchstart', handleTouchStart, { passive: true });
-      container.addEventListener('touchend', handleTouchEnd, { passive: true });
-    }
-
-    return () => {
-      if (container) {
-        container.removeEventListener('touchstart', handleTouchStart);
-        container.removeEventListener('touchend', handleTouchEnd);
-      }
-    };
-  }, [currentPage, totalPages, canReadPremium]);
-
-  useEffect(() => {
-    // COMPLETE full-screen experience - lock body scroll and remove all browser elements
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.width = '100%';
-    document.body.style.height = '100%';
-    document.body.style.top = '0';
-    document.body.style.left = '0';
-    document.body.style.margin = '0';
-    document.body.style.padding = '0';
-    document.documentElement.style.overflow = 'hidden';
-    
-    return () => {
-      // Restore when leaving page
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.height = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.margin = '';
-      document.body.style.padding = '';
-      document.documentElement.style.overflow = '';
-    };
-  }, []);
-
-  const nextPage = () => {
-    if (isFlipping) return;
-    
-    if (!canReadPremium && currentPage >= FREE_PREVIEW_PAGES - 1) {
-      setShowSubscriptionModal(true);
-      return;
-    }
-    
-    if (currentPage < totalPages - 1) {
-      setIsFlipping(true);
-      // Instant page change with smooth transition
-      setCurrentPage(currentPage + 1);
-      
-      // Quick reset for next interaction
-      setTimeout(() => {
-        setIsFlipping(false);
-      }, 250);
+    } catch (error) {
+      console.error('Error fetching magazine:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const prevPage = () => {
-    if (isFlipping) return;
-    
-    if (currentPage > 0) {
-      setIsFlipping(true);
-      // Instant page change with smooth transition
-      setCurrentPage(currentPage - 1);
-      
-      // Quick reset for next interaction
-      setTimeout(() => {
-        setIsFlipping(false);
-      }, 250);
+  const handleZoomIn = () => {
+    setZoom(prev => Math.min(prev + 0.2, 3));
+  };
+
+  const handleZoomOut = () => {
+    setZoom(prev => Math.max(prev - 0.2, 0.5));
+  };
+
+  const handleRotate = () => {
+    setRotation(prev => (prev + 90) % 360);
+  };
+
+  const handleFullscreen = () => {
+    setIsFullscreen(!isFullscreen);
+  };
+
+  const handlePageChange = (direction) => {
+    if (direction === 'next' && currentPage < (magazine?.pages || 1)) {
+      setCurrentPage(prev => prev + 1);
+    } else if (direction === 'prev' && currentPage > 1) {
+      setCurrentPage(prev => prev - 1);
     }
   };
 
-  const closeReader = () => {
-    navigate('/issues');
+  const handleDownload = () => {
+    if (magazine?.pdf_url) {
+      window.open(magazine.pdf_url, '_blank');
+    }
   };
 
-  if (!pages.length) {
+  if (loading) {
     return (
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#000',
-        color: 'white',
-        fontSize: '18px'
-      }}>
-        Loading magazine...
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+          <p className="text-white">Loading magazine...</p>
+        </div>
       </div>
     );
   }
 
-  const currentPageData = pages[currentPage];
-  const isPageLocked = !canReadPremium && currentPage >= FREE_PREVIEW_PAGES;
+  if (!magazine) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-white mb-4">Magazine not found</h2>
+          <button
+            onClick={() => navigate('/digital-magazine')}
+            className="bg-white text-black px-6 py-2 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+          >
+            Back to Magazines
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const containerClass = isFullscreen 
+    ? "fixed inset-0 z-50 bg-black" 
+    : "min-h-screen bg-black";
 
   return (
-    <>
-      <style>{`
-        .hover-visible {
-          opacity: 0 !important;
-          transition: opacity 0.3s ease;
-        }
-        
-        .magazine-container:hover .hover-visible {
-          opacity: 1 !important;
-        }
-        
-        .magazine-container {
-          width: 100vw;
-          height: 100vh;
-        }
-      `}</style>
-      
-      <div className="magazine-container" style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        backgroundColor: '#000',
-        margin: 0,
-        padding: 0,
-        overflow: 'hidden',
-        zIndex: 999999
-      }}>
-        {/* Hidden Close Button - Appears on hover */}
-      <button
-        onClick={closeReader}
-        style={{
-          position: 'absolute',
-          top: '20px',
-          right: '20px',
-          padding: '12px',
-          backgroundColor: 'rgba(0,0,0,0.7)',
-          color: 'white',
-          border: 'none',
-          borderRadius: '50%',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '50px',
-          height: '50px',
-          opacity: 0,
-          transition: 'all 0.3s ease',
-          zIndex: 1000000
-        }}
-        onMouseEnter={(e) => {
-          e.target.style.backgroundColor = 'rgba(0,0,0,0.9)';
-          e.target.style.transform = 'scale(1.1)';
-        }}
-        onMouseLeave={(e) => {
-          e.target.style.backgroundColor = 'rgba(0,0,0,0.7)';
-          e.target.style.transform = 'scale(1)';
-        }}
-        className="hover-visible"
-      >
-        <X size={24} />
-      </button>
-
-      {/* Magazine Display Area - Full Screen Smooth Page Turn */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentPage}
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh',
-              backgroundColor: '#fff'
-            }}
-          >
-            <img
-              src={pages[currentPage]?.pageImage}
-              alt={`${pages[currentPage]?.title} - Page ${currentPage + 1}`}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                objectPosition: 'center',
-                filter: isPageLocked ? 'blur(15px)' : 'none'
-              }}
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.parentNode.innerHTML = `
-                  <div style="
-                    width: 100%; 
-                    height: 100%; 
-                    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); 
-                    display: flex; 
-                    flex-direction: column;
-                    align-items: center; 
-                    justify-content: center;
-                    color: #666;
-                    font-size: 48px;
-                    font-weight: 600;
-                    text-align: center;
-                    padding: 60px;
-                  ">
-                    <div style="font-size: 120px; margin-bottom: 40px;">📖</div>
-                    <div>Page ${currentPage + 1}</div>
-                    <div style="font-size: 32px; color: #999; margin-top: 30px; font-weight: 400;">
-                      ${pages[currentPage]?.title}
-                    </div>
-                    <div style="font-size: 24px; color: #bbb; margin-top: 40px; font-weight: 300;">
-                      Just Urbane Magazine - August 2025
-                    </div>
-                  </div>
-                `;
-              }}
-            />
-            
-            {/* Premium Lock Overlay with Enhanced Crown */}
-            {isPageLocked && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  backgroundColor: 'rgba(0,0,0,0.5)',
-                  backdropFilter: 'blur(15px)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  zIndex: 10
-                }}
+    <div className={containerClass}>
+      {/* Header Controls */}
+      <div className="bg-black/90 backdrop-blur-sm border-b border-gray-800 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            {/* Left Controls */}
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => navigate('/digital-magazine')}
+                className="text-white hover:text-gray-300 flex items-center"
               >
-                <motion.div
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    rotate: [0, 10, -10, 0],
-                    y: [0, -10, 0]
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  style={{
-                    background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
-                    borderRadius: '50%',
-                    padding: '50px',
-                    boxShadow: '0 25px 50px rgba(255, 215, 0, 0.4), 0 0 100px rgba(255, 215, 0, 0.2)'
-                  }}
-                >
-                  <Crown style={{ 
-                    width: '80px', 
-                    height: '80px', 
-                    color: '#b8860b' 
-                  }} />
-                </motion.div>
-              </motion.div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Enhanced Navigation Controls - Large Click Areas */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 999999
-      }}>
-        {/* Left Half - Previous Page */}
-        <div
-          onClick={prevPage}
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            width: '50%',
-            height: '100%',
-            cursor: currentPage === 0 || isFlipping ? 'not-allowed' : 'pointer',
-            pointerEvents: 'auto',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-start',
-            paddingLeft: '40px',
-            transition: 'all 0.3s ease',
-            background: 'transparent'
-          }}
-          onMouseEnter={(e) => {
-            if (!(currentPage === 0 || isFlipping)) {
-              e.target.style.background = 'linear-gradient(90deg, rgba(0,0,0,0.05) 0%, transparent 70%)';
-            }
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'transparent';
-          }}
-        >
-          {!(currentPage === 0 || isFlipping) && (
-            <motion.div
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 0.4, x: 0 }}
-              whileHover={{ opacity: 0.8, scale: 1.05 }}
-              style={{
-                width: '50px',
-                height: '50px',
-                backgroundColor: 'rgba(0,0,0,0.6)',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.2)'
-              }}
-            >
-              <ChevronLeft size={24} />
-            </motion.div>
-          )}
-        </div>
-
-        {/* Right Half - Next Page */}
-        <div
-          onClick={nextPage}
-          style={{
-            position: 'absolute',
-            right: 0,
-            top: 0,
-            width: '50%',
-            height: '100%',
-            cursor: currentPage >= totalPages - 1 || isFlipping ? 'not-allowed' : 'pointer',
-            pointerEvents: 'auto',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            paddingRight: '40px',
-            transition: 'all 0.3s ease',
-            background: 'transparent'
-          }}
-          onMouseEnter={(e) => {
-            if (!(currentPage >= totalPages - 1 || isFlipping)) {
-              e.target.style.background = 'linear-gradient(270deg, rgba(0,0,0,0.05) 0%, transparent 70%)';
-            }
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'transparent';
-          }}
-        >
-          {!(currentPage >= totalPages - 1 || isFlipping) && (
-            <motion.div
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 0.4, x: 0 }}
-              whileHover={{ opacity: 0.8, scale: 1.05 }}
-              style={{
-                width: '50px',
-                height: '50px',
-                backgroundColor: 'rgba(0,0,0,0.6)',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.2)'
-              }}
-            >
-              <ChevronRight size={24} />
-            </motion.div>
-          )}
-        </div>
-      </div>
-
-      {/* Premium Subscription Modal */}
-      {showSubscriptionModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0,0,0,0.95)',
-          backdropFilter: 'blur(10px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 2000000
-        }} onClick={() => setShowSubscriptionModal(false)}>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 50 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 50 }}
-            style={{
-              backgroundColor: 'white',
-              borderRadius: '24px',
-              padding: '60px',
-              maxWidth: '550px',
-              margin: '20px',
-              textAlign: 'center',
-              boxShadow: '0 40px 100px rgba(0,0,0,0.6)'
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <motion.div
-              animate={{
-                rotate: [0, 10, -10, 0],
-                scale: [1, 1.1, 1]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-              style={{
-                width: '100px',
-                height: '100px',
-                background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 40px',
-                boxShadow: '0 15px 30px rgba(255, 215, 0, 0.3)'
-              }}
-            >
-              <Crown style={{ width: '50px', height: '50px', color: '#b8860b' }} />
-            </motion.div>
-            
-            <h2 style={{ 
-              fontSize: '32px', 
-              fontWeight: 'bold', 
-              marginBottom: '20px',
-              color: '#111'
-            }}>
-              Unlock Your Journey
-            </h2>
-            <p style={{ 
-              fontSize: '18px', 
-              color: '#666', 
-              marginBottom: '40px',
-              lineHeight: '1.6'
-            }}>
-              Continue reading the complete Just Urbane magazine with unlimited access to premium content, exclusive insights, and luxury lifestyle stories.
-            </p>
-            
-            <div style={{
-              background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
-              borderRadius: '20px',
-              padding: '35px',
-              marginBottom: '40px'
-            }}>
-              <div style={{ 
-                fontSize: '42px', 
-                fontWeight: 'bold',
-                color: '#111',
-                marginBottom: '10px'
-              }}>
-                ₹499
-              </div>
-              <div style={{ 
-                fontSize: '18px', 
-                color: '#666',
-                marginBottom: '8px'
-              }}>
-                Annual Digital Subscription
-              </div>
-              <div style={{ 
-                fontSize: '16px', 
-                color: '#10b981',
-                fontWeight: '700'
-              }}>
-                Save 67% • Best Value
+                <ArrowLeft className="h-5 w-5 mr-2" />
+                Back
+              </button>
+              
+              <div className="text-white">
+                <h1 className="font-semibold">{magazine.title}</h1>
+                <p className="text-sm text-gray-400">
+                  Page {currentPage} of {magazine.pages}
+                </p>
               </div>
             </div>
             
-            <div style={{ display: 'flex', gap: '20px' }}>
-              <Link
-                to="/pricing?plan=digital"
-                style={{
-                  flex: 1,
-                  display: 'inline-block',
-                  background: 'linear-gradient(135deg, #000 0%, #333 100%)',
-                  color: 'white',
-                  padding: '18px 30px',
-                  borderRadius: '15px',
-                  textDecoration: 'none',
-                  fontSize: '18px',
-                  fontWeight: '600',
-                  transition: 'all 0.3s ease'
-                }}
+            {/* Center Controls */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => handlePageChange('prev')}
+                disabled={currentPage === 1}
+                className="bg-white/10 hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed text-white p-2 rounded-lg transition-colors"
               >
-                Subscribe Now
-              </Link>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              
+              <span className="text-white px-4">
+                {currentPage} / {magazine.pages}
+              </span>
               
               <button
-                onClick={() => setShowSubscriptionModal(false)}
-                style={{
-                  flex: 1,
-                  padding: '18px 30px',
-                  backgroundColor: '#f5f5f5',
-                  color: '#666',
-                  border: 'none',
-                  borderRadius: '15px',
-                  fontSize: '18px',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease'
-                }}
-                onMouseEnter={(e) => e.target.style.backgroundColor = '#e5e5e5'}
-                onMouseLeave={(e) => e.target.style.backgroundColor = '#f5f5f5'}
+                onClick={() => handlePageChange('next')}
+                disabled={currentPage === magazine.pages}
+                className="bg-white/10 hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed text-white p-2 rounded-lg transition-colors"
               >
-                Maybe Later
+                <ChevronRight className="h-5 w-5" />
               </button>
             </div>
-          </motion.div>
+            
+            {/* Right Controls */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleZoomOut}
+                className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-lg transition-colors"
+              >
+                <ZoomOut className="h-5 w-5" />
+              </button>
+              
+              <span className="text-white text-sm px-2">
+                {Math.round(zoom * 100)}%
+              </span>
+              
+              <button
+                onClick={handleZoomIn}
+                className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-lg transition-colors"
+              >
+                <ZoomIn className="h-5 w-5" />
+              </button>
+              
+              <button
+                onClick={handleRotate}
+                className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-lg transition-colors"
+              >
+                <RotateCw className="h-5 w-5" />
+              </button>
+              
+              <button
+                onClick={handleFullscreen}
+                className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-lg transition-colors"
+              >
+                {isFullscreen ? <X className="h-5 w-5" /> : <Maximize className="h-5 w-5" />}
+              </button>
+              
+              <button
+                onClick={handleDownload}
+                className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg transition-colors"
+              >
+                <Download className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
         </div>
-      )}
+      </div>
+      
+      {/* Magazine Viewer */}
+      <div className="flex-1 overflow-auto">
+        <div className="flex items-center justify-center min-h-full p-4">
+          {magazine.pdf_url ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3 }}
+              className="bg-white rounded-lg shadow-2xl overflow-hidden"
+              style={{
+                transform: `scale(${zoom}) rotate(${rotation}deg)`,
+                transformOrigin: 'center center'
+              }}
+            >
+              <iframe
+                src={`${magazine.pdf_url}#page=${currentPage}&zoom=${Math.round(zoom * 100)}`}
+                className="w-full h-[80vh] border-0"
+                title={magazine.title}
+              />
+            </motion.div>
+          ) : (
+            <div className="text-center text-white">
+              <p className="text-xl mb-4">Magazine preview not available</p>
+              <p className="text-gray-400">Please download the PDF to read this magazine</p>
+            </div>
+          )}
+        </div>
+      </div>
+      
+      {/* Page Navigation */}
+      <div className="bg-black/90 backdrop-blur-sm border-t border-gray-800 sticky bottom-0">
+        <div className="max-w-2xl mx-auto px-4 py-3">
+          <div className="flex items-center justify-center gap-1">
+            {Array.from({ length: Math.min(magazine.pages, 10) }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`w-8 h-8 rounded text-sm font-medium transition-colors ${
+                  currentPage === page
+                    ? 'bg-white text-black'
+                    : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+            {magazine.pages > 10 && (
+              <span className="text-white text-sm px-2">
+                ... {magazine.pages}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
-    </>
   );
 };
 
