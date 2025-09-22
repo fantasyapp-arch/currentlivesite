@@ -122,6 +122,27 @@ const ArticlePage = () => {
     );
   }
 
+  if (!displayArticle) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Article Not Found
+          </h1>
+          <p className="text-gray-600 mb-8">
+            The article you're looking for doesn't exist.
+          </p>
+          <button
+            onClick={() => navigate('/')}
+            className="btn-primary"
+          >
+            Return Home
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   // Category Labels like GQ India - moved here after loading check
   const categoryLabels = {
     fashion: "Look Good",
