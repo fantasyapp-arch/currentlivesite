@@ -134,309 +134,231 @@ const HomePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* HERO SECTION */}
-      <section className="relative bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-12">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Hero Content */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
-              <div className="inline-block bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium uppercase tracking-wide">
-                {heroArticle.category}
+    <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-blue-50">
+      {/* GQ INDIA-STYLE HERO SECTION */}
+      <section className="relative overflow-hidden">
+        <div className="container mx-auto px-4 pt-8 pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Main Hero Article */}
+            {featuredArticles[0] && (
+              <div className="lg:col-span-8">
+                <PremiumCard 
+                  article={featuredArticles[0]} 
+                  layout="hero"
+                  index={0}
+                />
               </div>
-              <h1 className="text-4xl lg:text-5xl font-serif font-bold text-gray-900 leading-tight">
-                {heroArticle.title}
-              </h1>
-              <p className="text-xl text-gray-600 leading-relaxed">
-                {heroArticle.excerpt}
-              </p>
-              <div className="flex items-center space-x-6 text-sm text-gray-500">
-                <span className="flex items-center">
-                  <User className="h-4 w-4 mr-2" />
-                  {heroArticle.author}
-                </span>
-                <span className="flex items-center">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  {heroArticle.date}
-                </span>
-                <span className="flex items-center">
-                  <Clock className="h-4 w-4 mr-2" />
-                  {heroArticle.readTime}
-                </span>
-              </div>
-              <Link 
-                to="/article/hero-article"
-                className="inline-flex items-center text-gray-900 font-semibold hover:text-gray-600 transition-colors"
-              >
-                Read Article
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </motion.div>
+            )}
 
-            {/* Hero Image */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative"
-            >
-              <img 
-                src={heroArticle.image}
-                alt={heroArticle.title}
-                className="w-full h-96 lg:h-[500px] object-cover rounded-lg shadow-lg"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* FASHION SECTION */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Fashion</h2>
-            <p className="text-gray-600 text-lg">Style, trends, and designer insights</p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {fashionArticles.map((article, index) => (
-              <motion.article 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
-              >
-                <div className="relative">
-                  <img 
-                    src={article.image}
-                    alt={article.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
-                    {article.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500">
-                    <span>{article.author}</span>
-                    <span>{article.date}</span>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WATCHES SECTION */}
-      <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Watches</h2>
-            <p className="text-gray-600 text-lg">Luxury timepieces and horological excellence</p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {watchesArticles.map((article, index) => (
-              <motion.article 
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+            {/* GQ-Style Sidebar */}
+            <div className="lg:col-span-4 space-y-8">
+              {/* This Week Stats */}
+              <motion.div 
+                className="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl p-6 shadow-xl"
+                initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
+                transition={{ duration: 0.6, delay: 0.3 }}
               >
-                <div className="md:flex">
-                  <div className="md:w-1/2">
-                    <img 
-                      src={article.image}
-                      alt={article.title}
-                      className="w-full h-48 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                <div className="flex items-center mb-4">
+                  <Sparkles className="h-6 w-6 mr-2" />
+                  <h3 className="text-lg font-bold">This Week</h3>
+                </div>
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-black">{fashionArticles.length + techArticles.length + businessArticles.length}</div>
+                    <div className="text-blue-100 text-xs">Articles</div>
                   </div>
-                  <div className="md:w-1/2 p-6">
-                    <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="text-gray-600 mb-4 leading-relaxed">
-                      {article.excerpt}
-                    </p>
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <span>{article.author}</span>
-                      <span>{article.readTime}</span>
-                    </div>
+                  <div>
+                    <div className="text-2xl font-black">89K</div>
+                    <div className="text-blue-100 text-xs">Readers</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-black">15</div>
+                    <div className="text-blue-100 text-xs">Videos</div>
                   </div>
                 </div>
-              </motion.article>
-            ))}
+              </motion.div>
+
+              {/* Featured Articles */}
+              {featuredArticles.slice(1, 4).map((article, index) => (
+                <PremiumCard 
+                  key={article.id}
+                  article={article} 
+                  layout="standard"
+                  index={index + 1}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* LUXURY TRAVEL SECTION */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Luxury Travel</h2>
-            <p className="text-gray-600 text-lg">Premium destinations and luxury experiences</p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {lifestyleArticles.map((article, index) => (
-              <motion.article 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+      {/* GQ INDIA-STYLE CATEGORIES SHOWCASE */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
+            <h2 className="text-5xl lg:text-6xl font-serif font-black text-gray-900 mb-6">
+              Explore Premium Content
+            </h2>
+            <p className="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+              Discover luxury lifestyle stories across fashion, business, technology, and travel
+            </p>
+          </motion.div>
+
+          {/* GQ India-Style Category Grid */}
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-8">
+            {[
+              { name: 'Fashion', icon: '👔', color: 'from-purple-500 to-pink-600', articles: fashionArticles.length },
+              { name: 'Technology', icon: '📱', color: 'from-blue-500 to-cyan-600', articles: techArticles.length },
+              { name: 'Business', icon: '💼', color: 'from-green-500 to-teal-600', articles: businessArticles.length },
+              { name: 'Travel', icon: '✈️', color: 'from-orange-500 to-red-600', articles: travelArticles.length },
+              { name: 'Culture', icon: '🎭', color: 'from-indigo-500 to-purple-600', articles: 12 }
+            ].map((category, index) => (
+              <motion.div
+                key={category.name}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
               >
-                <Link to={article.slug === 'atlantis-the-palm-dubai' ? '/atlantis-the-palm-dubai' : (article.slug ? `/article/${article.slug}` : '#')} className="block">
-                  <div className="relative">
-                    <img 
-                      src={article.image}
-                      alt={article.title}
-                      className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    {article.category && (
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
-                          {article.category}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-2xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="text-gray-600 mb-4 leading-relaxed">
-                      {article.excerpt}
-                    </p>
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <span>{article.author}</span>
-                      <span>{article.readTime}</span>
-                    </div>
+                <Link
+                  to={`/category/${category.name.toLowerCase()}`}
+                  className={`block bg-gradient-to-br ${category.color} rounded-3xl p-8 text-white text-center shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2`}
+                >
+                  <div className="text-6xl mb-4">{category.icon}</div>
+                  <h3 className="text-2xl font-bold mb-2">{category.name}</h3>
+                  <p className="text-white/90 text-sm">{category.articles} Articles</p>
+                  
+                  <div className="mt-4 inline-flex items-center bg-white/20 px-4 py-2 rounded-full text-sm font-medium">
+                    Explore
+                    <ArrowRight className="h-4 w-4 ml-2" />
                   </div>
                 </Link>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CULTURE SECTION */}
-      <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Culture</h2>
-            <p className="text-gray-600 text-lg">Arts, entertainment, and cultural insights</p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {cultureArticles.map((article, index) => (
-              <motion.article 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
-              >
-                <div className="relative">
-                  <img 
-                    src={article.image}
-                    alt={article.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
-                    {article.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500">
-                    <span>{article.author}</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* VIDEOS SECTION */}
-      <section className="bg-gray-900 py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl font-serif font-bold text-white mb-4">Videos</h2>
-            <p className="text-gray-300 text-lg">Premium video content and exclusive interviews</p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {videoContent.map((video, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="relative group cursor-pointer"
-              >
-                <div className="relative overflow-hidden rounded-lg">
-                  <img 
-                    src={video.thumbnail}
-                    alt={video.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-                    <Play className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <div className="absolute bottom-4 right-4 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-sm">
-                    {video.duration}
-                  </div>
-                </div>
-                <div className="mt-4">
-                  <span className="inline-block bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2">
-                    {video.category}
-                  </span>
-                  <h3 className="text-lg font-semibold text-white group-hover:text-gray-300 transition-colors">
-                    {video.title}
-                  </h3>
-                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* NEWSLETTER SECTION */}
-      <section className="bg-white py-16 border-t border-gray-200">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">
-            Stay Updated with Just Urbane
-          </h2>
-          <p className="text-xl text-gray-600 mb-8">
-            Get the latest in luxury lifestyle, fashion, and culture delivered to your inbox
-          </p>
-          <div className="flex max-w-md mx-auto">
-            <input 
-              type="email"
-              placeholder="Enter your email address"
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
-            />
-            <button className="bg-gray-900 text-white px-6 py-3 rounded-r-lg hover:bg-gray-800 transition-colors font-semibold">
-              Subscribe
-            </button>
+      {/* FASHION SECTION - GQ India Style */}
+      {fashionArticles.length > 0 && (
+        <section className="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+          <div className="container mx-auto px-4">
+            <motion.div 
+              className="flex items-center justify-between mb-16"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              <div className="flex items-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mr-6 shadow-xl">
+                  <span className="text-3xl">👔</span>
+                </div>
+                <div>
+                  <h2 className="text-5xl font-serif font-black text-gray-900 mb-3">Fashion</h2>
+                  <p className="text-xl text-gray-600">Style, trends and designer collections</p>
+                </div>
+              </div>
+              <Link
+                to="/category/fashion"
+                className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white px-8 py-4 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl flex items-center"
+              >
+                View All Fashion
+                <ArrowRight className="ml-3 h-6 w-6" />
+              </Link>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {fashionArticles.slice(0, 6).map((article, index) => (
+                <PremiumCard 
+                  key={article.id}
+                  article={article} 
+                  layout="standard"
+                  index={index}
+                />
+              ))}
+            </div>
           </div>
+        </section>
+      )}
+
+      {/* BUSINESS SECTION - GQ India Style */}
+      {businessArticles.length > 0 && (
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-4">
+            <motion.div 
+              className="flex items-center justify-between mb-16"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1 }}
+            >
+              <div className="flex items-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mr-6 shadow-xl">
+                  <span className="text-3xl">💼</span>
+                </div>
+                <div>
+                  <h2 className="text-5xl font-serif font-black text-gray-900 mb-3">Business</h2>
+                  <p className="text-xl text-gray-600">Success stories and business insights</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {businessArticles.slice(0, 4).map((article, index) => (
+                <PremiumCard 
+                  key={article.id}
+                  article={article} 
+                  layout="standard"
+                  index={index}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PREMIUM NEWSLETTER SECTION */}
+      <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="text-center max-w-4xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.2 }}
+          >
+            <div className="inline-flex items-center bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-full font-bold text-lg mb-8 shadow-xl">
+              <Sparkles className="h-6 w-6 mr-3" />
+              EXCLUSIVE ACCESS
+            </div>
+            
+            <h2 className="text-5xl lg:text-6xl font-serif font-black mb-8 leading-tight">
+              Join the Elite Circle
+            </h2>
+            <p className="text-2xl text-white/90 mb-12 leading-relaxed">
+              Get exclusive insights, luxury lifestyle trends, and premium content delivered weekly
+            </p>
+
+            <div className="max-w-2xl mx-auto">
+              <form className="flex flex-col lg:flex-row gap-6">
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  className="flex-1 px-8 py-5 rounded-2xl text-gray-900 border-0 focus:ring-4 focus:ring-white/30 outline-none text-xl font-medium placeholder-gray-500"
+                />
+                <button
+                  type="submit"
+                  className="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black px-12 py-5 rounded-2xl font-black text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl flex items-center justify-center"
+                >
+                  <Crown className="h-6 w-6 mr-3" />
+                  Join Elite
+                </button>
+              </form>
+            </div>
+          </motion.div>
         </div>
       </section>
     </div>
