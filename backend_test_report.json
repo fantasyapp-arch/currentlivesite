@@ -8,63 +8,63 @@
       "test": "Health Check",
       "success": true,
       "message": "API is healthy and responding",
-      "timestamp": "2025-09-05T13:48:28.275381",
+      "timestamp": "2025-09-22T07:59:12.430816",
       "response_data": null
     },
     {
       "test": "Fashion Category Articles",
       "success": true,
       "message": "Retrieved 7 fashion articles",
-      "timestamp": "2025-09-05T13:48:28.284717",
+      "timestamp": "2025-09-22T07:59:12.443402",
       "response_data": null
     },
     {
       "test": "Men's Fashion Article in Category",
       "success": true,
       "message": "Found 'Perfect Suit Guide for Men' in fashion category",
-      "timestamp": "2025-09-05T13:48:28.284748",
+      "timestamp": "2025-09-22T07:59:12.443434",
       "response_data": null
     },
     {
       "test": "Men Subcategory Articles",
       "success": true,
       "message": "Retrieved 3 men's fashion articles",
-      "timestamp": "2025-09-05T13:48:28.293467",
+      "timestamp": "2025-09-22T07:59:12.453794",
       "response_data": null
     },
     {
       "test": "Men's Suit Article in Subcategory",
       "success": true,
       "message": "Perfect Suit Guide found in fashion/men subcategory",
-      "timestamp": "2025-09-05T13:48:28.293505",
+      "timestamp": "2025-09-22T07:59:12.453839",
       "response_data": null
     },
     {
       "test": "Single Article Retrieval by Slug",
       "success": true,
       "message": "Successfully retrieved article: Perfect Suit Guide for Men: Corporate Dressing Excellence",
-      "timestamp": "2025-09-05T13:48:28.302817",
+      "timestamp": "2025-09-22T07:59:12.479645",
       "response_data": null
     },
     {
       "test": "Article Content Verification",
       "success": true,
       "message": "All 7 fields verified correctly: title, author_name, category, subcategory, slug, hero_image, body",
-      "timestamp": "2025-09-05T13:48:28.302881",
+      "timestamp": "2025-09-22T07:59:12.479721",
       "response_data": null
     },
     {
       "test": "Fashion Category in Categories API",
       "success": true,
       "message": "Fashion category found: Fashion",
-      "timestamp": "2025-09-05T13:48:28.310913",
+      "timestamp": "2025-09-22T07:59:12.493061",
       "response_data": null
     },
     {
       "test": "Men Subcategory in Fashion",
       "success": true,
       "message": "Men subcategory found in fashion category",
-      "timestamp": "2025-09-05T13:48:28.310945",
+      "timestamp": "2025-09-22T07:59:12.493099",
       "response_data": null
     }
   ]
