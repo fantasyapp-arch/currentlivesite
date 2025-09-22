@@ -39,7 +39,7 @@ export const useTrendingArticles = () => {
     ['articles', 'trending'],
     () => articlesApi.getTrending(),
     {
-      select: (data) => data.data,
+      select: (data) => data, // API returns data directly, not wrapped
       staleTime: 10 * 60 * 1000, // 10 minutes
     }
   );
