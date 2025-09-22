@@ -174,10 +174,6 @@ const ArticlePage = () => {
 
   // Magazine reader functionality removed
 
-  const closeMagazineReader = () => {
-    setIsReaderOpen(false);
-  };
-
   const shareArticle = () => {
     if (navigator.share) {
       navigator.share({
