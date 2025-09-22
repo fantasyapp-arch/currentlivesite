@@ -6,7 +6,7 @@ export const useArticles = (params = {}) => {
     ['articles', params],
     () => articlesApi.getAll(params),
     {
-      select: (data) => data.data,
+      select: (data) => data, // API returns data directly, not wrapped
       staleTime: 5 * 60 * 1000, // 5 minutes
     }
   );
