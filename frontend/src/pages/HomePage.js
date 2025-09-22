@@ -143,7 +143,7 @@ const HomePage = () => {
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-32 object-contain bg-gray-50 group-hover:scale-102 transition-transform duration-300"
+                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1613909671501-f9678ffc1d33?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
