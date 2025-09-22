@@ -69,10 +69,10 @@ const ImageCarousel = () => {
   };
 
   return (
-    <section className="relative bg-white py-8">
+    <section className="relative bg-white py-4 md:py-8">
       {/* Container with proper margins */}
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="relative h-[500px] overflow-hidden rounded-2xl shadow-2xl">
+      <div className="max-w-6xl mx-auto px-4 md:px-6">
+        <div className="relative h-64 md:h-[400px] lg:h-[500px] overflow-hidden rounded-xl md:rounded-2xl shadow-xl md:shadow-2xl">
           {/* Premium gradient overlay for depth */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10"></div>
           
