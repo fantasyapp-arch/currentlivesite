@@ -17,7 +17,7 @@ export const useArticle = (id) => {
     ['article', id],
     () => articlesApi.getById(id),
     {
-      select: (response) => response, // API returns article directly, not wrapped
+      select: (response) => response.data, // Extract article data from axios response
       enabled: !!id,
     }
   );
