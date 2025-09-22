@@ -1,241 +1,467 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Play, TrendingUp, Award, Clock, Eye, Crown, Sparkles, Star, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-// Hooks
-import { useFeaturedArticles, useTrendingArticles, useCategoryArticles } from '../hooks/useArticles';
-import { formatDateShort, formatReadingTime } from '../utils/formatters';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Clock, User, Play, Star, Calendar } from 'lucide-react';
+import { useArticles } from '../hooks/useArticles';
+import { formatDateShort } from '../utils/formatters';
 
 const HomePage = () => {
-  const { data: featuredArticles = [] } = useFeaturedArticles();
-  const { data: trendingArticles = [] } = useTrendingArticles();
-  
-  // Load articles from categories for GQ India-style sections
-  const { data: fashionArticles = [] } = useCategoryArticles('fashion', { limit: 6 });
-  const { data: techArticles = [] } = useCategoryArticles('technology', { limit: 4 });
-  const { data: businessArticles = [] } = useCategoryArticles('business', { limit: 4 });
-  const { data: travelArticles = [] } = useCategoryArticles('travel', { limit: 4 });
+  // Fetch real articles from database
+  const { data: articles = [], isLoading } = useArticles({ limit: 20 });
 
-  // Premium Article Card Component for GQ India Style
-  const PremiumCard = ({ article, layout = 'standard', index = 0 }) => {
-    if (layout === 'hero') {
-      return (
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: index * 0.15 }}
-        >
-          <Link to={`/article/${article.slug || article.id}`} className="group relative overflow-hidden rounded-3xl bg-white shadow-2xl hover:shadow-3xl transition-all duration-700 transform hover:-translate-y-2 block">
-            <div className="relative overflow-hidden">
-              <img
-                src={article.hero_image}
-                alt={article.title}
-                className="w-full h-[500px] lg:h-[650px] object-cover group-hover:scale-110 transition-transform duration-1000"
-                onError={(e) => {
-                  e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
-              
-              {/* Premium Badge */}
-              {article.is_premium && (
-                <div className="absolute top-6 right-6 z-30">
-                  <span className="bg-gradient-to-r from-gold-400 to-gold-600 text-black px-4 py-2 rounded-full text-sm font-black flex items-center shadow-xl">
-                    <Crown className="h-4 w-4 mr-2" />
-                    Premium
-                  </span>
-                </div>
-              )}
-
-              {/* Content Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12 z-20">
-                <div className="max-w-5xl">
-                  <span className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-full text-sm font-bold mb-6 uppercase tracking-wider shadow-lg">
-                    {article.category || 'Featured'}
-                  </span>
-                  
-                  <h1 className="text-4xl lg:text-6xl font-black leading-tight mb-6 font-serif text-white">
-                    {article.title}
-                  </h1>
-                  
-                  {article.body && (
-                    <p className="text-xl lg:text-2xl text-white/95 mb-8 leading-relaxed font-light max-w-4xl">
-                      {article.body.substring(0, 200)}...
-                    </p>
-                  )}
-                  
-                  <div className="flex flex-wrap items-center gap-8 text-white/90 text-lg">
-                    <span className="font-bold text-xl">By {article.author_name}</span>
-                    <span className="text-lg">{formatDateShort(article.published_at)}</span>
-                    <span className="flex items-center bg-white/20 px-4 py-2 rounded-full">
-                      <Clock className="h-5 w-5 mr-2" />
-                      {formatReadingTime(article.reading_time)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Link>
-        </motion.div>
-      );
-    }
-
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: index * 0.15 }}
-      >
-        <Link to={`/article/${article.slug || article.id}`} className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border border-gray-100 block">
-          <div className="relative overflow-hidden">
-            <img
-              src={article.hero_image}
-              alt={article.title}
-              className="w-full h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-600"
-              onError={(e) => {
-                e.target.src = 'https://images.unsplash.com/photo-1613909671501-f9678ffc1d33?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
-              }}
-            />
-            
-            {article.is_premium && (
-              <div className="absolute top-4 right-4">
-                <span className="bg-gold-500 text-black px-3 py-1 rounded-full text-xs font-bold flex items-center">
-                  <Crown className="h-3 w-3 mr-1" />
-                  Premium
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="p-6 lg:p-8">
-            <span className="inline-flex items-center bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
-              {article.category || 'Article'}
-            </span>
-            
-            <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-4 leading-tight font-serif group-hover:text-blue-600 transition-colors">
-              {article.title}
-            </h3>
-            
-            {article.body && (
-              <p className="text-gray-700 mb-5 leading-relaxed line-clamp-2">
-                {article.body.substring(0, 150)}...
-              </p>
-            )}
-            
-            <div className="flex items-center justify-between text-sm text-gray-500">
-              <span className="font-semibold">By {article.author_name}</span>
-              <span>{formatDateShort(article.published_at)}</span>
-            </div>
-          </div>
-        </Link>
-      </motion.div>
-    );
+  // Helper function to get article route
+  const getArticleRoute = (article) => {
+    const slug = article.slug;
+    // Use dedicated routes for our integrated articles
+    if (slug === 'atlantis-the-palm-dubai') return '/atlantis-the-palm-dubai';
+    if (slug === 'celini-food-review-mumbai') return '/celini-food-review-mumbai';
+    if (slug === 'scottish-leader-whiskey-review') return '/scottish-leader-whiskey-review';
+    if (slug === 'when-in-france-travel-destinations') return '/when-in-france-travel-destinations';
+    if (slug === 'sustainable-travel-conscious-guide') return '/sustainable-travel-conscious-guide';
+    if (slug === 'perfect-suit-guide-men-corporate-dressing') return '/perfect-suit-guide-men-corporate-dressing';
+    if (slug === 'oscars-2022-best-dressed-fashion-red-carpet') return '/oscars-2022-best-dressed-fashion-red-carpet';
+    if (slug === 'sunseeker-65-sport-luxury-yacht-review') return '/sunseeker-65-sport-luxury-yacht-review';
+    if (slug === 'double-wristing-smartwatch-traditional-watch-trend') return '/double-wristing-smartwatch-traditional-watch-trend';
+    if (slug === 'aastha-gill-buzz-queen-bollywood-singer-interview') return '/aastha-gill-buzz-queen-bollywood-singer-interview';
+    return `/article/${slug}`;
   };
 
+  // Filter articles by category
+  const fashionArticles = articles.filter(article => article.category === 'fashion');
+  const technologyArticles = articles.filter(article => article.category === 'technology');
+  const travelArticles = articles.filter(article => article.category === 'travel');
+  const peopleArticles = articles.filter(article => article.category === 'people');
+  const luxuryArticles = articles.filter(article => article.category === 'luxury');
+  const foodArticles = articles.filter(article => article.category === 'food');
+
+  // Select hero article (use luxury yacht as hero)
+  const heroArticle = luxuryArticles.find(article => article.slug?.includes('sunseeker')) || luxuryArticles[0] || articles[0];
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading premium content...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-blue-50">
-      {/* GQ INDIA-STYLE HERO SECTION */}
-      <section className="relative overflow-hidden">
-        <div className="container mx-auto px-4 pt-8 pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Main Hero Article */}
-            {featuredArticles[0] && (
-              <div className="lg:col-span-8">
-                <PremiumCard 
-                  article={featuredArticles[0]} 
-                  layout="hero"
-                  index={0}
-                />
-              </div>
-            )}
-
-            {/* GQ-Style Sidebar */}
-            <div className="lg:col-span-4 space-y-8">
-              {/* This Week Stats */}
-              <motion.div 
-                className="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl p-6 shadow-xl"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+    <div className="min-h-screen bg-white">
+      {/* PROMOTIONAL BANNER - Like GQ */}
+      <section className="border-t border-b border-black bg-gray-50 py-4">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
+            {/* Magazine Cover Image */}
+            <div className="flex-shrink-0 order-1 md:order-1">
+              <img
+                src="https://customer-assets.emergentagent.com/job_content-phoenix/artifacts/2d7la0nv_Untitled%20design-25.png"
+                alt="Just Urbane Digital Magazine - Tapan Singhel Cover"
+                className="h-16 w-12 object-cover rounded shadow-sm"
+                onError={(e) => {
+                  // Fallback to local uploads if available
+                  e.target.src = 'uploads/media/images/b03db7bc-c2e8-4eef-962b-0603666983e6_cover.jpg';
+                }}
+              />
+            </div>
+            {/* Promotional Text */}
+            <div className="text-center order-2 md:order-2">
+              <p className="text-base md:text-lg font-bold text-gray-900">
+                Limited Time Offer! Get our Digital Magazine for just ₹499
+              </p>
+            </div>
+            {/* CTA Button */}
+            <div className="flex-shrink-0 order-3 md:order-3">
+              <Link
+                to="/pricing"
+                className="bg-gray-900 text-white px-6 py-2 rounded-lg hover:bg-gray-800 transition-colors font-semibold text-sm"
               >
-                <div className="flex items-center mb-4">
-                  <Sparkles className="h-6 w-6 mr-2" />
-                  <h3 className="text-lg font-bold">This Week</h3>
-                </div>
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <div className="text-2xl font-black">{fashionArticles.length + techArticles.length + businessArticles.length}</div>
-                    <div className="text-blue-100 text-xs">Articles</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black">89K</div>
-                    <div className="text-blue-100 text-xs">Readers</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black">15</div>
-                    <div className="text-blue-100 text-xs">Videos</div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Featured Articles */}
-              {featuredArticles.slice(1, 4).map((article, index) => (
-                <PremiumCard 
-                  key={article.id}
-                  article={article} 
-                  layout="standard"
-                  index={index + 1}
-                />
-              ))}
+                Subscribe Now
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* GQ INDIA-STYLE CATEGORIES SHOWCASE */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
-            <h2 className="text-5xl lg:text-6xl font-serif font-black text-gray-900 mb-6">
-              Explore Premium Content
-            </h2>
-            <p className="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-              Discover luxury lifestyle stories across fashion, business, technology, and travel
-            </p>
-          </motion.div>
-
-          {/* GQ India-Style Category Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-8">
-            {[
-              { name: 'Fashion', icon: '👔', color: 'from-purple-500 to-pink-600', articles: fashionArticles.length },
-              { name: 'Technology', icon: '📱', color: 'from-blue-500 to-cyan-600', articles: techArticles.length },
-              { name: 'Business', icon: '💼', color: 'from-green-500 to-teal-600', articles: businessArticles.length },
-              { name: 'Travel', icon: '✈️', color: 'from-orange-500 to-red-600', articles: travelArticles.length },
-              { name: 'Culture', icon: '🎭', color: 'from-indigo-500 to-purple-600', articles: 12 }
-            ].map((category, index) => (
-              <motion.div
-                key={category.name}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
+      {/* HERO SECTION */}
+      {heroArticle && (
+        <section className="relative bg-white">
+          <div className="max-w-6xl mx-auto px-6 py-12">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Hero Content */}
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="space-y-6"
               >
-                <Link
-                  to={`/category/${category.name.toLowerCase()}`}
-                  className={`block bg-gradient-to-br ${category.color} rounded-3xl p-8 text-white text-center shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2`}
+                <div className="inline-block bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium uppercase tracking-wide">
+                  {heroArticle.category}
+                </div>
+                <h1 className="text-4xl lg:text-5xl font-serif font-bold text-gray-900 leading-tight">
+                  {heroArticle.title}
+                </h1>
+                <p className="text-xl text-gray-600 leading-relaxed">
+                  {heroArticle.summary || heroArticle.dek || (heroArticle.body && heroArticle.body.substring(0, 200) + '...')}
+                </p>
+                <div className="flex items-center space-x-6 text-sm text-gray-500">
+                  <span className="flex items-center">
+                    <User className="h-4 w-4 mr-2" />
+                    {heroArticle.author_name}
+                  </span>
+                  <span className="flex items-center">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    {formatDateShort(heroArticle.published_at)}
+                  </span>
+                  <span className="flex items-center">
+                    <Clock className="h-4 w-4 mr-2" />
+                    {heroArticle.reading_time} min read
+                  </span>
+                </div>
+                <Link 
+                  to={getArticleRoute(heroArticle)}
+                  className="inline-flex items-center text-gray-900 font-semibold hover:text-gray-600 transition-colors"
                 >
-                  <div className="text-6xl mb-4">{category.icon}</div>
-                  <h3 className="text-2xl font-bold mb-2">{category.name}</h3>
-                  <p className="text-white/90 text-sm">{category.articles} Articles</p>
-                  
-                  <div className="mt-4 inline-flex items-center bg-white/20 px-4 py-2 rounded-full text-sm font-medium">
-                    Explore
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                  Read Article
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </motion.div>
+
+              {/* Hero Image */}
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="relative"
+              >
+                <img 
+                  src={heroArticle.hero_image}
+                  alt={heroArticle.title}
+                  className="w-full h-96 lg:h-[500px] object-cover rounded-lg shadow-lg"
+                  onError={(e) => {
+                    e.target.src = 'https://images.unsplash.com/photo-1559839049-2b350c4284cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+                  }}
+                />
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* FASHION SECTION */}
+      {fashionArticles.length > 0 && (
+        <section className="bg-gray-50 py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Fashion</h2>
+              <p className="text-gray-600 text-lg">Style, trends, and designer insights</p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              {fashionArticles.slice(0, 2).map((article, index) => (
+                <motion.article 
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                >
+                  <Link to={getArticleRoute(article)} className="block">
+                    <div className="relative">
+                      <img 
+                        src={article.hero_image}
+                        alt={article.title}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          e.target.src = 'https://images.unsplash.com/photo-1613909671501-f9678ffc1d33?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                        }}
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-gray-800 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || article.category}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 leading-relaxed">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      </p>
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <span>{article.author_name}</span>
+                        <span>{formatDateShort(article.published_at)}</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* TECHNOLOGY SECTION */}
+      {technologyArticles.length > 0 && (
+        <section className="bg-white py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Technology</h2>
+              <p className="text-gray-600 text-lg">Innovation, gadgets, and the future of luxury tech</p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              {technologyArticles.slice(0, 2).map((article, index) => (
+                <motion.article 
+                  key={article.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                  className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
+                >
+                  <Link to={getArticleRoute(article)} className="block">
+                    <div className="relative">
+                      <img 
+                        src={article.hero_image}
+                        alt={article.title}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          e.target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                        }}
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || article.category}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 leading-relaxed">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      </p>
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <span>{article.author_name}</span>
+                        <span>{article.reading_time} min read</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* TRAVEL SECTION */}
+      {travelArticles.length > 0 && (
+        <section className="bg-gray-50 py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Travel</h2>
+              <p className="text-gray-600 text-lg">Premium destinations and luxury experiences</p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              {travelArticles.slice(0, 2).map((article, index) => (
+                <motion.article 
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                >
+                  <Link to={getArticleRoute(article)} className="block">
+                    <div className="relative">
+                      <img 
+                        src={article.hero_image}
+                        alt={article.title}
+                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          e.target.src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                        }}
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-green-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || article.category}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-2xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 leading-relaxed">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      </p>
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <span>{article.author_name}</span>
+                        <span>{article.reading_time} min read</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PEOPLE SECTION */}
+      {peopleArticles.length > 0 && (
+        <section className="bg-white py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">People</h2>
+              <p className="text-gray-600 text-lg">Exclusive interviews and celebrity profiles</p>
+            </div>
+            
+            <div className="grid md:grid-cols-1 gap-8">
+              {peopleArticles.slice(0, 1).map((article, index) => (
+                <motion.article 
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                  className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group"
+                >
+                  <Link to={getArticleRoute(article)} className="block">
+                    <div className="md:flex">
+                      <div className="md:w-1/2">
+                        <img 
+                          src={article.hero_image}
+                          alt={article.title}
+                          className="w-full h-64 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          onError={(e) => {
+                            e.target.src = 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                          }}
+                        />
+                      </div>
+                      <div className="md:w-1/2 p-8">
+                        <div className="mb-4">
+                          <span className="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                            {article.subcategory || article.category}
+                          </span>
+                        </div>
+                        <h3 className="text-2xl font-serif font-bold text-gray-900 mb-4 group-hover:text-gray-600 transition-colors">
+                          {article.title}
+                        </h3>
+                        <p className="text-gray-600 mb-6 leading-relaxed">
+                          {article.summary || article.dek || (article.body && article.body.substring(0, 200) + '...')}
+                        </p>
+                        <div className="flex items-center justify-between text-sm text-gray-500">
+                          <span>{article.author_name}</span>
+                          <span>{formatDateShort(article.published_at)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* FOOD & LIFESTYLE SECTION */}
+      {foodArticles.length > 0 && (
+        <section className="bg-gray-50 py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Food & Lifestyle</h2>
+              <p className="text-gray-600 text-lg">Culinary experiences and luxury dining</p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              {foodArticles.slice(0, 2).map((article, index) => (
+                <motion.article 
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                >
+                  <Link to={getArticleRoute(article)} className="block">
+                    <div className="relative">
+                      <img 
+                        src={article.hero_image}
+                        alt={article.title}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          e.target.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                        }}
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                          {article.subcategory || article.category}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-serif font-bold text-gray-900 mb-3 group-hover:text-gray-600 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 leading-relaxed">
+                        {article.summary || article.dek || (article.body && article.body.substring(0, 150) + '...')}
+                      </p>
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <span>{article.author_name}</span>
+                        <span>{formatDateShort(article.published_at)}</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* FEATURED STORIES SECTION */}
+      <section className="bg-gray-900 py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="mb-12">
+            <h2 className="text-3xl font-serif font-bold text-white mb-4">Featured Stories</h2>
+            <p className="text-gray-300 text-lg">Exclusive content and premium experiences</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[...fashionArticles, ...travelArticles, ...peopleArticles].slice(0, 3).map((article, index) => (
+              <motion.div
+                key={article.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="relative group cursor-pointer"
+              >
+                <Link to={getArticleRoute(article)}>
+                  <div className="relative overflow-hidden rounded-lg">
+                    <img
+                      src={article.hero_image}
+                      alt={article.title}
+                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                      onError={(e) => {
+                        e.target.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop&crop=faces,center&auto=format&q=80';
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ArrowRight className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="absolute bottom-4 right-4 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-sm">
+                      {article.reading_time} min
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <span className="inline-block bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2">
+                      {article.category}
+                    </span>
+                    <h3 className="text-lg font-semibold text-white group-hover:text-gray-300 transition-colors">
+                      {article.title}
+                    </h3>
                   </div>
                 </Link>
               </motion.div>
@@ -244,125 +470,31 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* FASHION SECTION - GQ India Style */}
-      {fashionArticles.length > 0 && (
-        <section className="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
-          <div className="container mx-auto px-4">
-            <motion.div 
-              className="flex items-center justify-between mb-16"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-            >
-              <div className="flex items-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mr-6 shadow-xl">
-                  <span className="text-3xl">👔</span>
-                </div>
-                <div>
-                  <h2 className="text-5xl font-serif font-black text-gray-900 mb-3">Fashion</h2>
-                  <p className="text-xl text-gray-600">Style, trends and designer collections</p>
-                </div>
-              </div>
-              <Link
-                to="/category/fashion"
-                className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white px-8 py-4 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl flex items-center"
-              >
-                View All Fashion
-                <ArrowRight className="ml-3 h-6 w-6" />
-              </Link>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {fashionArticles.slice(0, 6).map((article, index) => (
-                <PremiumCard 
-                  key={article.id}
-                  article={article} 
-                  layout="standard"
-                  index={index}
-                />
-              ))}
-            </div>
+      {/* NEWSLETTER SECTION */}
+      <section className="bg-white py-16 border-t border-gray-200">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">
+            Stay Updated with Just Urbane
+          </h2>
+          <p className="text-xl text-gray-600 mb-8">
+            Get the latest in luxury lifestyle, fashion, and culture delivered to your inbox
+          </p>
+          <div className="flex max-w-md mx-auto">
+            <input 
+              type="email"
+              placeholder="Enter your email address"
+              className="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+            />
+            <button className="bg-gray-900 text-white px-6 py-3 rounded-r-lg hover:bg-gray-800 transition-colors font-semibold">
+              Subscribe
+            </button>
           </div>
-        </section>
-      )}
-
-      {/* BUSINESS SECTION - GQ India Style */}
-      {businessArticles.length > 0 && (
-        <section className="py-20 bg-white">
-          <div className="container mx-auto px-4">
-            <motion.div 
-              className="flex items-center justify-between mb-16"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1 }}
-            >
-              <div className="flex items-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mr-6 shadow-xl">
-                  <span className="text-3xl">💼</span>
-                </div>
-                <div>
-                  <h2 className="text-5xl font-serif font-black text-gray-900 mb-3">Business</h2>
-                  <p className="text-xl text-gray-600">Success stories and business insights</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {businessArticles.slice(0, 4).map((article, index) => (
-                <PremiumCard 
-                  key={article.id}
-                  article={article} 
-                  layout="standard"
-                  index={index}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* PREMIUM NEWSLETTER SECTION */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white">
-        <div className="container mx-auto px-4">
-          <motion.div 
-            className="text-center max-w-4xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-          >
-            <div className="inline-flex items-center bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-full font-bold text-lg mb-8 shadow-xl">
-              <Sparkles className="h-6 w-6 mr-3" />
-              EXCLUSIVE ACCESS
-            </div>
-            
-            <h2 className="text-5xl lg:text-6xl font-serif font-black mb-8 leading-tight">
-              Join the Elite Circle
-            </h2>
-            <p className="text-2xl text-white/90 mb-12 leading-relaxed">
-              Get exclusive insights, luxury lifestyle trends, and premium content delivered weekly
-            </p>
-
-            <div className="max-w-2xl mx-auto">
-              <form className="flex flex-col lg:flex-row gap-6">
-                <input
-                  type="email"
-                  placeholder="Enter your email address"
-                  className="flex-1 px-8 py-5 rounded-2xl text-gray-900 border-0 focus:ring-4 focus:ring-white/30 outline-none text-xl font-medium placeholder-gray-500"
-                />
-                <button
-                  type="submit"
-                  className="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black px-12 py-5 rounded-2xl font-black text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl flex items-center justify-center"
-                >
-                  <Crown className="h-6 w-6 mr-3" />
-                  Join Elite
-                </button>
-              </form>
-            </div>
-          </motion.div>
         </div>
       </section>
     </div>
   );
 };
+
+export default HomePage;
 
 export default HomePage;
