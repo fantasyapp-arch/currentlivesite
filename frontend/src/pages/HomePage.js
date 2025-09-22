@@ -196,7 +196,7 @@ const HomePage = () => {
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
+                        className="w-full h-32 object-contain bg-gray-50 group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
@@ -249,7 +249,7 @@ const HomePage = () => {
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
+                        className="w-full h-32 object-contain bg-gray-50 group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
@@ -302,7 +302,7 @@ const HomePage = () => {
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
+                        className="w-full h-32 object-contain bg-gray-50 group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
@@ -355,7 +355,7 @@ const HomePage = () => {
                       <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-32 object-cover group-hover:scale-102 transition-transform duration-300"
+                        className="w-full h-32 object-contain bg-gray-50 group-hover:scale-102 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop&crop=faces,center&auto=format&q=80';
                         }}
