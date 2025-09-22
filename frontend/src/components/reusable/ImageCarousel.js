@@ -31,14 +31,24 @@ const ImageCarousel = ({
       subtitle: "Experience the finest in modern luxury lifestyle"
     },
     {
-      url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&h=600&fit=crop",
+      url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&h=600&fit=crop", 
       title: "Premium Yachts",
       subtitle: "Discover the ultimate luxury yacht experience"
     },
     {
       url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&h=600&fit=crop",
-      title: "Fashion Forward",
+      title: "Fashion Forward", 
       subtitle: "Stay ahead with the latest fashion trends"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&h=600&fit=crop",
+      title: "Tech Innovation",
+      subtitle: "Explore cutting-edge technology and gadgets"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=1200&h=600&fit=crop",
+      title: "Travel Adventures",
+      subtitle: "Discover amazing destinations around the world"
     }
   ];
 
