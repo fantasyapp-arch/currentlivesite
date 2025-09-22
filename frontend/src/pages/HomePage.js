@@ -312,51 +312,49 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* PEOPLE SECTION - Exactly like your live site */}
+      {/* PEOPLE SECTION */}
       {peopleArticles.length > 0 && (
-        <section className="bg-white py-16">
+        <section className="py-16 bg-gray-50">
           <div className="max-w-6xl mx-auto px-6">
             <div className="mb-12">
               <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">People</h2>
-              <p className="text-gray-600 text-lg">Exclusive interviews and celebrity profiles</p>
+              <p className="text-gray-600">Exclusive interviews and celebrity profiles</p>
             </div>
-            
             <div className="grid md:grid-cols-1 gap-8">
               {peopleArticles.slice(0, 1).map((article, index) => (
-                <motion.article 
+                <motion.article
                   key={article.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="group"
                 >
                   <Link to={getArticleRoute(article)} className="block">
-                    <div className="relative">
-                      <img 
+                    <div className="relative overflow-hidden rounded-lg mb-4">
+                      <img
                         src={article.hero_image}
                         alt={article.title}
-                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300"
                         onError={(e) => {
                           e.target.src = 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
                         }}
                       />
-                      <div className="absolute bottom-4 left-4">
-                        <span className="bg-purple-600 text-white px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">
-                          {article.subcategory || 'people'}
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-black text-white px-3 py-1 rounded text-sm font-medium uppercase">
+                          {article.subcategory}
                         </span>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-2xl font-serif font-bold text-gray-900 mb-4 group-hover:text-gray-600 transition-colors">
-                        {article.title}
-                      </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {article.summary || article.dek || (article.body && article.body.substring(0, 200) + '...')}
-                      </p>
-                      <div className="flex items-center justify-between text-sm text-gray-500">
-                        <span>{article.author_name}</span>
-                        <span>{formatDateShort(article.published_at)}</span>
-                      </div>
+                    <h3 className="text-2xl font-serif font-bold text-gray-900 mb-2 group-hover:text-gray-600 transition-colors">
+                      {article.title}
+                    </h3>
+                    <p className="text-gray-600 mb-3 line-clamp-3">
+                      {article.excerpt || (article.body && article.body.substring(0, 200) + '...')}
+                    </p>
+                    <div className="flex items-center text-sm text-gray-500">
+                      <span>{article.author_name}</span>
+                      <span className="mx-2">•</span>
+                      <span>{formatDateShort(article.published_at)}</span>
                     </div>
                   </Link>
                 </motion.article>
