@@ -403,7 +403,7 @@ const HomePage = () => {
                 className="relative group cursor-pointer"
               >
                 <Link to={getArticleRoute(article)}>
-                  <div className="relative overflow-hidden rounded-lg">
+                  <div className="relative overflow-hidden rounded-lg bg-gray-100">
                     <img
                       src={article.hero_image}
                       alt={article.title}
