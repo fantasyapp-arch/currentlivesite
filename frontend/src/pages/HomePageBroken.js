@@ -26,7 +26,7 @@ const HomePage = () => {
       hero: {
         container: 'group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white to-gray-50 shadow-2xl hover:shadow-3xl transition-all duration-700 transform hover:-translate-y-2',
         imageContainer: 'relative overflow-hidden',
-        image: 'w-full h-[500px] lg:h-[650px] object-cover group-hover:scale-110 transition-transform duration-1000',
+        image: 'w-full h-[500px] lg:h-[650px] object-contain bg-gray-50 group-hover:scale-110 transition-transform duration-1000',
         overlay: 'absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent',
         content: 'absolute bottom-0 left-0 right-0 p-8 lg:p-12 z-20',
         category: 'inline-flex items-center bg-primary-600 text-white px-6 py-3 rounded-full text-sm font-bold mb-6 uppercase tracking-wider shadow-lg backdrop-blur-sm',
@@ -37,7 +37,7 @@ const HomePage = () => {
       large: {
         container: 'group relative overflow-hidden rounded-2xl bg-white shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border border-gray-100',
         imageContainer: 'relative overflow-hidden',
-        image: 'w-full h-72 lg:h-80 object-cover group-hover:scale-110 transition-transform duration-700',
+        image: 'w-full h-72 lg:h-80 object-contain bg-gray-50 group-hover:scale-110 transition-transform duration-700',
         overlay: '',
         content: 'p-8',
         category: 'inline-flex items-center bg-primary-100 text-primary-800 px-4 py-2 rounded-full text-sm font-bold mb-6 uppercase tracking-wider',
@@ -48,7 +48,7 @@ const HomePage = () => {
       featured: {
         container: 'group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-gray-50 to-primary-50 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary-100',
         imageContainer: 'relative overflow-hidden',
-        image: 'w-full h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-600',
+        image: 'w-full h-64 lg:h-72 object-contain bg-gray-50 group-hover:scale-105 transition-transform duration-600',
         overlay: '',
         content: 'p-6 lg:p-8',
         category: 'inline-flex items-center bg-gradient-to-r from-primary-500 to-blue-600 text-white px-4 py-2 rounded-full text-xs font-bold mb-4 uppercase tracking-wider shadow-lg',
@@ -509,7 +509,7 @@ const HomePage = () => {
                   <img
                     src={person.image}
                     alt={person.name}
-                    className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-96 object-contain bg-gray-50 group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                   
@@ -622,7 +622,7 @@ const HomePage = () => {
                   <img
                     src={video.thumbnail}
                     alt={video.title}
-                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-64 object-contain bg-gray-50 group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors flex items-center justify-center">
                     <div className="w-24 h-24 bg-white/95 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-2xl">
