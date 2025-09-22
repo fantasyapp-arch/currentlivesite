@@ -712,7 +712,7 @@ async def get_magazines():
     try:
         magazines = list(db.magazine_issues.find().sort("publication_date", -1))
         return prepare_list_response(magazines)
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Failed to fetch magazines")
 
 @app.get("/api/magazines/{magazine_id}")
