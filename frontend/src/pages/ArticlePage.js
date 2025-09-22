@@ -404,13 +404,7 @@ const ArticlePage = () => {
         </div>
       </article>
 
-      {/* Magazine Reader */}
-      <MagazineReader
-        articles={allArticles}
-        isOpen={isReaderOpen}
-        onClose={closeMagazineReader}
-        initialPageIndex={Array.isArray(allArticles) && allArticles.length > 0 ? allArticles.findIndex(a => a.slug === article?.slug || a.id === article?.id) * 2 + 1 : 0}
-      />
+      {/* Magazine Reader Modal removed */}
     </div>
   );
 };
