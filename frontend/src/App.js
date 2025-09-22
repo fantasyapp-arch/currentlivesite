@@ -20,6 +20,7 @@ import ArticlePage from './pages/ArticlePage';
 import AuthorPage from './pages/AuthorPage';
 import IssuesPage from './pages/IssuesPage';
 import MagazineReaderPage from './pages/MagazineReaderPage';
+import DigitalMagazinePage from './pages/DigitalMagazinePage';
 import ReviewsPage from './pages/ReviewsPage';
 import TravelPage from './pages/TravelPage';
 import PricingPage from './pages/PricingPage';
