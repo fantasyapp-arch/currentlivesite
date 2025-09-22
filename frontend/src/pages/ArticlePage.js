@@ -4,7 +4,6 @@ import { Calendar, Clock, Eye, User, Tag, Crown, Share2, Heart, ArrowLeft, BookO
 import { motion } from 'framer-motion';
 import LoadingSpinner, { SkeletonArticle } from '../components/LoadingSpinner';
 import PremiumContentGate from '../components/PremiumContentGate';
-import MagazineReader from '../components/MagazineReader';
 import { useAuth } from '../context/AuthContext';
 import { useArticle, useArticles } from '../hooks/useArticles';
 import { formatDate, formatReadingTime } from '../utils/formatters';
