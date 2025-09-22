@@ -75,7 +75,7 @@ export const useFreeArticles = (params = {}) => {
     ['articles', 'free', params],
     () => articlesApi.getFree(params),
     {
-      select: (data) => data.data,
+      select: (data) => data, // API returns data directly, not wrapped
       staleTime: 5 * 60 * 1000, // 5 minutes
     }
   );
