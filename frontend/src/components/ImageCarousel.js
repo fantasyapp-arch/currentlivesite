@@ -89,6 +89,17 @@ const ImageCarousel = () => {
                     src={slide.image}
                     alt={slide.alt}
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                    onError={(e) => {
+                      // Fallback images for each category
+                      const fallbacks = {
+                        'TECHNOLOGY': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=600&fit=crop&crop=center&auto=format&q=90',
+                        'FASHION': 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=600&fit=crop&crop=center&auto=format&q=90',
+                        'LIFESTYLE': 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&h=600&fit=crop&crop=center&auto=format&q=90',
+                        'TRAVEL': 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&h=600&fit=crop&crop=center&auto=format&q=90',
+                        'AUTOMOTIVE': 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&h=600&fit=crop&crop=center&auto=format&q=90'
+                      };
+                      e.target.src = fallbacks[slide.category] || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=600&fit=crop&crop=center&auto=format&q=90';
+                    }}
                   />
                   
                   {/* Premium content overlay */}
