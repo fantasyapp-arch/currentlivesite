@@ -58,7 +58,7 @@ const EditorDashboardPage = () => {
     }
 
     try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles/${articleId}`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/articles/${articleId}`, {
         method: 'DELETE'
       });
 
