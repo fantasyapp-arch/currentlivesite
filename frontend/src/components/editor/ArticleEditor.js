@@ -122,7 +122,7 @@ const ArticleEditor = () => {
   const loadArticle = async (id) => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles/${id}`);
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/articles/${id}`);
       if (response.ok) {
         const data = await response.json();
         setArticle(data);
