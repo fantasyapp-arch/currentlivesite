@@ -41,6 +41,8 @@ import SustainableTravelPage from './pages/SustainableTravelPage';
 import MensFashionSuitGuidePage from './pages/MensFashionSuitGuidePage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import ArticleEditorPage from './pages/ArticleEditorPage';
+import EditorDashboardPage from './pages/EditorDashboardPage';
 
 // Suppress React Router v7 future flag warnings
 const originalWarn = console.warn;
