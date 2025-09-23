@@ -38,7 +38,7 @@ const EditorDashboardPage = () => {
   const loadArticles = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles?limit=50`);
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/articles?limit=50`);
       if (response.ok) {
         const data = await response.json();
         setArticles(data);
