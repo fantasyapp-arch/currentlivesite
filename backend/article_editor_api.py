@@ -232,7 +232,7 @@ async def get_article_endpoint(article_id: str):
         if not article:
             raise HTTPException(status_code=404, detail="Article not found")
         
-        return ArticleResponse(**article)
+        return article
     
     except Exception as e:
         logger.error(f"Error fetching article {article_id}: {e}")
