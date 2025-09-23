@@ -682,6 +682,60 @@ async def get_categories():
     categories = list(db.categories.find())
     return prepare_list_response(categories)
 
+# Import and integrate article editor API
+from article_editor_api import (
+    create_article_endpoint,
+    get_articles_endpoint,
+    get_article_endpoint,
+    update_article_endpoint,
+    delete_article_endpoint,
+    upload_image_endpoint,
+    publish_article_endpoint,
+    unpublish_article_endpoint,
+    websocket_endpoint,
+    ArticleCreate,
+    ArticleUpdate,
+    manager
+)
+
+# Article Editor API Endpoints
+@app.post("/api/editor/articles")
+async def create_article(article: ArticleCreate):
+    return await create_article_endpoint(article)
+
+@app.get("/api/editor/articles")
+async def get_articles_for_editor(skip: int = 0, limit: int = 20, category: str = None):
+    return await get_articles_endpoint(skip, limit, category)
+
+@app.get("/api/editor/articles/{article_id}")
+async def get_article_for_editor(article_id: str):
+    return await get_article_endpoint(article_id)
+
+@app.put("/api/editor/articles/{article_id}")
+async def update_article(article_id: str, article_update: ArticleUpdate):
+    return await update_article_endpoint(article_id, article_update)
+
+@app.delete("/api/editor/articles/{article_id}")
+async def delete_article(article_id: str):
+    return await delete_article_endpoint(article_id)
+
+@app.post("/api/editor/upload")
+async def upload_image(file: UploadFile = File(...)):
+    return await upload_image_endpoint(file)
+
+@app.post("/api/editor/articles/{article_id}/publish")
+async def publish_article(article_id: str):
+    return await publish_article_endpoint(article_id)
+
+@app.post("/api/editor/articles/{article_id}/unpublish")
+async def unpublish_article(article_id: str):
+    return await unpublish_article_endpoint(article_id)
+
+# WebSocket endpoint for real-time editor updates
+@app.websocket("/ws/editor")
+async def websocket_editor(websocket: WebSocket):
+    await websocket_endpoint(websocket)
+
 @app.get("/api/reviews", response_model=List[Review])
 async def get_reviews():
     reviews = list(db.reviews.find())
