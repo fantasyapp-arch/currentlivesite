@@ -450,10 +450,7 @@ class ArticleEditorAPITester:
         self.test_static_file_serving()
         
         # 12. WebSocket Connection (optional - might not work in all environments)
-        try:
-            self.test_websocket_connection()
-        except ImportError:
-            self.log_test("WebSocket Connection", False, "websocket-client library not available")
+        self.test_websocket_connection()
         
         # 13. Cleanup
         self.cleanup_test_articles()
