@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, Depends, status, Query, Request, UploadFile, File, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.staticfiles import StaticFiles
 from pymongo import MongoClient
 from bson import ObjectId
 from datetime import datetime, timedelta
