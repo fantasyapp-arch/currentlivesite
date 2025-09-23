@@ -102,6 +102,12 @@ const Header = () => {
             >
               DIGITAL MAGAZINE
             </Link>
+            <Link
+              to="/editor"
+              className="text-orange-600 hover:text-orange-700 font-medium text-sm uppercase tracking-wide transition-colors duration-200"
+            >
+              EDITOR
+            </Link>
           </nav>
 
           {/* RIGHT SIDE - SUBSCRIBE & MENU */}
