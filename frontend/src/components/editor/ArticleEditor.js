@@ -302,7 +302,7 @@ const ArticleEditor = () => {
     }
 
     try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles/${article._id}/publish`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/articles/${article._id}/publish`, {
         method: 'POST'
       });
 
