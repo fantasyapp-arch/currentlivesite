@@ -159,7 +159,7 @@ const useArticleEditor = (articleId = null) => {
     formData.append('file', file);
 
     try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/upload`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/upload`, {
         method: 'POST',
         body: formData
       });
