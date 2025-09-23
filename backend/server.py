@@ -693,14 +693,13 @@ from article_editor_api import (
     publish_article_endpoint,
     unpublish_article_endpoint,
     websocket_endpoint,
-    ArticleCreate,
-    ArticleUpdate,
-    manager
+    ArticleCreate as EditorArticleCreate,
+    ArticleUpdate
 )
 
 # Article Editor API Endpoints
 @app.post("/api/editor/articles")
-async def create_article(article: ArticleCreate):
+async def create_editor_article(article: EditorArticleCreate):
     return await create_article_endpoint(article)
 
 @app.get("/api/editor/articles")
