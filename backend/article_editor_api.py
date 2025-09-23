@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException, Depends, UploadFile, File, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from pymongo import MongoClient
+from motor.motor_asyncio import AsyncIOMotorClient
 import aiofiles
 import json
 import logging
@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 # MongoDB connection
 mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017/just_urbane')
-client = MongoClient(mongo_url)
+client = AsyncIOMotorClient(mongo_url)
 db = client.just_urbane
 
 # Pydantic models for article editor
