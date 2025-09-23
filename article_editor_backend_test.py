@@ -294,7 +294,12 @@ class ArticleEditorAPITester:
     def test_websocket_connection(self):
         """Test WebSocket endpoint /ws/editor - Real-time updates"""
         try:
-            import websocket
+            # Try to import websocket library
+            try:
+                import websocket
+            except ImportError:
+                self.log_test("WebSocket Connection", False, "websocket-client library not available - skipping WebSocket test")
+                return False
             
             ws_url = self.base_url.replace("https://", "wss://").replace("/api", "/ws/editor")
             
