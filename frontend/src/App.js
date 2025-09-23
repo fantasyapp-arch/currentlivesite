@@ -110,6 +110,10 @@ const router = createBrowserRouter([
       { path: "oscars-2022-best-dressed-fashion-red-carpet", element: <ArticlePage /> },
       { path: "aastha-gill-buzz-queen-bollywood-singer-interview", element: <ArticlePage /> },
       
+      // Article Editor routes
+      { path: "editor", element: <EditorDashboardPage /> },
+      { path: "editor/:articleId", element: <ArticleEditorPage /> },
+      
       // Digital Magazine routes - using original paths
       { path: "issues", element: <DigitalMagazinePage /> },
       { path: "magazine-reader", element: <MagazineReaderPage /> },
