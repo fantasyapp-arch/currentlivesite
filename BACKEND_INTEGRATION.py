@@ -5,6 +5,8 @@ from fastapi import FastAPI, UploadFile, File, WebSocket
 from fastapi.staticfiles import StaticFiles
 import os
 
+from typing import Optional
+
 # Import all article editor endpoints and models
 from article_editor_api import (
     create_article_endpoint,
