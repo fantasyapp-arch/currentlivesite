@@ -9,7 +9,6 @@ import json
 import time
 import uuid
 import os
-import websocket
 import threading
 from datetime import datetime
 from typing import Dict, Any, Optional, List
