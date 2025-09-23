@@ -270,7 +270,7 @@ async def update_article_endpoint(article_id: str, article_update: ArticleUpdate
                 "article": updated_article
             }))
             
-            return ArticleResponse(**updated_article)
+            return updated_article
         else:
             raise HTTPException(status_code=500, detail="Failed to update article")
     
