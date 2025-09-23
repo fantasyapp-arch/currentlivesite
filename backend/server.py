@@ -194,7 +194,7 @@ class Article(BaseModel):
     premium: bool = False
     is_premium: bool = False
     views: int = 0
-    published_at: datetime = datetime.utcnow()
+    published_at: Optional[datetime] = None
     created_at: datetime = datetime.utcnow()
     reading_time: Optional[int] = None
     slug: Optional[str] = None
