@@ -77,7 +77,7 @@ const EditorDashboardPage = () => {
     const endpoint = article.published_at ? 'unpublish' : 'publish';
     
     try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles/${article._id}/${endpoint}`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/articles/${article._id}/${endpoint}`, {
         method: 'POST'
       });
 
