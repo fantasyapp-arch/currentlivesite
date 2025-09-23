@@ -67,8 +67,8 @@ const useArticleEditor = (articleId = null) => {
 
     try {
       const url = articleId && articleId !== 'new'
-        ? `${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles/${articleId}`
-        : `${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles`;
+        ? `${process.env.REACT_APP_BACKEND_URL}/api/editor/articles/${articleId}`
+        : `${process.env.REACT_APP_BACKEND_URL}/api/editor/articles`;
       
       const method = articleId && articleId !== 'new' ? 'PUT' : 'POST';
 
