@@ -21,6 +21,10 @@ load_dotenv()
 
 app = FastAPI(title="Just Urbane API", version="1.0.0")
 
+# Mount static files for uploads
+os.makedirs("/app/uploads", exist_ok=True)
+app.mount("/uploads", StaticFiles(directory="/app/uploads"), name="uploads")
+
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
