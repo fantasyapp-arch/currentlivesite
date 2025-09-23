@@ -1,70 +1,105 @@
 {
-  "total_tests": 9,
-  "passed_tests": 6,
-  "failed_tests": 3,
-  "success_rate": 66.66666666666666,
+  "total_tests": 14,
+  "passed_tests": 13,
+  "failed_tests": 1,
+  "success_rate": 92.85714285714286,
   "test_results": [
     {
       "test": "API Health Check",
       "success": true,
       "message": "API is healthy and responding",
-      "timestamp": "2025-09-23T05:13:13.175472",
+      "timestamp": "2025-09-23T05:15:09.425016",
       "response_data": null
     },
     {
       "test": "Create Article",
-      "success": false,
-      "message": "Invalid response structure: {'title': 'Test Article for Editor System', 'slug': 'test-article-editor-system', 'dek': 'This is a test article created by the automated testing system to verify the article editor functionality.', 'body': 'This is the main body content of the test article. It contains multiple paragraphs to test the reading time calculation and content handling. The article editor system should be able to handle rich text content, images, and various formatting options. This content is designed to test the complete CRUD functionality of the article editor API.', 'category': 'technology', 'subcategory': 'testing', 'tags': ['test', 'automation', 'article-editor', 'api'], 'author_name': 'Test Author', 'author_id': 'fac61af6-e91d-40d6-988e-613aea4ab63c', 'hero_image': '/uploads/test-hero-image.jpg', 'gallery': ['/uploads/test-gallery-1.jpg', '/uploads/test-gallery-2.jpg'], 'is_premium': False, 'is_featured': True, 'is_trending': False, 'is_sponsored': False, 'reading_time': 1, 'published_at': None, 'created_at': '2025-09-23T05:13:13.187278+00:00', 'updated_at': '2025-09-23T05:13:13.187290+00:00', 'view_count': 0, 'views': 0}",
-      "timestamp": "2025-09-23T05:13:13.200874",
+      "success": true,
+      "message": "Article created successfully with ID: 460f7ce5-b3b5-452f-ae96-b2d77aa94b7c",
+      "timestamp": "2025-09-23T05:15:09.434503",
       "response_data": null
     },
     {
       "test": "Get Articles List",
       "success": true,
-      "message": "Retrieved 6 articles successfully",
-      "timestamp": "2025-09-23T05:13:13.214038",
+      "message": "Retrieved 8 articles successfully",
+      "timestamp": "2025-09-23T05:15:09.445515",
       "response_data": null
     },
     {
       "test": "Get Articles Pagination",
       "success": true,
       "message": "Pagination working - retrieved 5 articles with limit=5",
-      "timestamp": "2025-09-23T05:13:13.230192",
+      "timestamp": "2025-09-23T05:15:09.455124",
+      "response_data": null
+    },
+    {
+      "test": "Get Single Article",
+      "success": true,
+      "message": "Article retrieved successfully: Test Article for Editor System",
+      "timestamp": "2025-09-23T05:15:09.504232",
+      "response_data": null
+    },
+    {
+      "test": "Update Article",
+      "success": true,
+      "message": "Article updated successfully: Updated Test Article for Editor System",
+      "timestamp": "2025-09-23T05:15:09.515122",
+      "response_data": null
+    },
+    {
+      "test": "Publish Article",
+      "success": true,
+      "message": "Article published successfully: Article published successfully",
+      "timestamp": "2025-09-23T05:15:09.566124",
+      "response_data": null
+    },
+    {
+      "test": "Unpublish Article",
+      "success": true,
+      "message": "Article unpublished successfully: Article unpublished successfully",
+      "timestamp": "2025-09-23T05:15:09.575679",
       "response_data": null
     },
     {
       "test": "Image Upload",
       "success": true,
-      "message": "Image uploaded successfully: /uploads/bb47a87c-84bf-4a4a-a3ed-c85c243f95d7.jpg",
-      "timestamp": "2025-09-23T05:13:13.323568",
+      "message": "Image uploaded successfully: /uploads/b2dadb9c-5d5b-4c54-acb2-127a0cbde2e2.jpg",
+      "timestamp": "2025-09-23T05:15:09.651229",
       "response_data": null
     },
     {
       "test": "Category Filtering",
       "success": true,
-      "message": "Category filtering working - found 1 technology articles",
-      "timestamp": "2025-09-23T05:13:13.339627",
+      "message": "Category filtering working - found 3 technology articles",
+      "timestamp": "2025-09-23T05:15:09.661178",
       "response_data": null
     },
     {
       "test": "Data Integrity",
-      "success": false,
-      "message": "Missing required fields: ['_id']",
-      "timestamp": "2025-09-23T05:13:13.391448",
+      "success": true,
+      "message": "Article data structure is valid with UUID-based ID: 460f7ce5-b3b5-452f-ae96-b2d77aa94b7c",
+      "timestamp": "2025-09-23T05:15:09.711163",
       "response_data": null
     },
     {
       "test": "Static File Serving",
       "success": true,
       "message": "Static file endpoint accessible (HTTP 404)",
-      "timestamp": "2025-09-23T05:13:13.435364",
+      "timestamp": "2025-09-23T05:15:09.728759",
       "response_data": null
     },
     {
       "test": "WebSocket Connection",
       "success": false,
       "message": "websocket-client library not available - skipping WebSocket test",
-      "timestamp": "2025-09-23T05:13:13.435574",
+      "timestamp": "2025-09-23T05:15:09.728983",
+      "response_data": null
+    },
+    {
+      "test": "Cleanup",
+      "success": true,
+      "message": "Test article 460f7ce5-b3b5-452f-ae96-b2d77aa94b7c deleted successfully",
+      "timestamp": "2025-09-23T05:15:09.737461",
       "response_data": null
     }
   ]
