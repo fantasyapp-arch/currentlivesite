@@ -219,7 +219,7 @@ async def get_articles_endpoint(skip: int = 0, limit: int = 20, category: Option
             filter_query["category"] = category
         
         articles = await db.articles.find(filter_query).skip(skip).limit(limit).sort("created_at", -1).to_list(length=None)
-        return [ArticleResponse(**article) for article in articles]
+        return articles
     
     except Exception as e:
         logger.error(f"Error fetching articles: {e}")
