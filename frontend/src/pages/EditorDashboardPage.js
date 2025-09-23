@@ -27,8 +27,8 @@ const EditorDashboardPage = () => {
   const [selectedStatus, setSelectedStatus] = useState('all');
 
   const categories = [
-    'fashion', 'technology', 'travel', 'food', 'luxury', 'people',
-    'business', 'finance', 'health', 'culture', 'art', 'entertainment'
+    'fashion', 'business', 'technology', 'finance', 'travel', 
+    'health', 'culture', 'art', 'entertainment'
   ];
 
   useEffect(() => {
