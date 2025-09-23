@@ -111,7 +111,7 @@ const useArticleEditor = (articleId = null) => {
     if (!targetId) return false;
 
     try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/editor/articles/${targetId}/publish`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/editor/articles/${targetId}/publish`, {
         method: 'POST'
       });
 
