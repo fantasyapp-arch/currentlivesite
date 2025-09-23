@@ -202,7 +202,8 @@ async def create_article_endpoint(article: ArticleCreate):
                 "article": article_doc
             }))
             
-            return ArticleResponse(**article_doc)
+            # Return the article with proper ID field
+            return article_doc
         else:
             raise HTTPException(status_code=500, detail="Failed to create article")
     
