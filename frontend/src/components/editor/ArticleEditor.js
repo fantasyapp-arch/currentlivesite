@@ -29,7 +29,7 @@ const ArticleEditor = () => {
     slug: '',
     dek: '',
     body: '',
-    category: 'lifestyle',
+    category: 'fashion',
     subcategory: '',
     tags: [],
     author_name: '',
