@@ -50,14 +50,17 @@ const ArticleEditor = () => {
   const [newTag, setNewTag] = useState('');
   const [websocket, setWebsocket] = useState(null);
 
-  // Categories matching your website structure
+  // Categories matching GQ India structure (9 categories as mentioned in test results)
   const categories = [
     { value: 'fashion', label: 'Fashion', subcategories: ['men', 'women', 'luxury', 'accessories', 'trends'] },
+    { value: 'business', label: 'Business', subcategories: ['entrepreneurship', 'leadership', 'startups', 'finance'] },
     { value: 'technology', label: 'Technology', subcategories: ['gadgets', 'innovation', 'luxury tech', 'reviews'] },
+    { value: 'finance', label: 'Finance', subcategories: ['investment', 'wealth', 'banking', 'cryptocurrency'] },
     { value: 'travel', label: 'Travel', subcategories: ['destinations', 'guides', 'adventure', 'culture'] },
-    { value: 'food', label: 'Food & Lifestyle', subcategories: ['restaurant review', 'drinks', 'culinary', 'lifestyle'] },
-    { value: 'luxury', label: 'Luxury', subcategories: ['hotels', 'resorts', 'yachts', 'lifestyle'] },
-    { value: 'people', label: 'People', subcategories: ['celebrities', 'interviews', 'profiles', 'personalities'] }
+    { value: 'health', label: 'Health', subcategories: ['fitness', 'wellness', 'nutrition', 'mental health'] },
+    { value: 'culture', label: 'Culture', subcategories: ['arts', 'books', 'music', 'society'] },
+    { value: 'art', label: 'Art', subcategories: ['contemporary', 'exhibitions', 'collectors', 'galleries'] },
+    { value: 'entertainment', label: 'Entertainment', subcategories: ['movies', 'shows', 'celebrities', 'music'] }
   ];
 
   // Initialize WebSocket connection for real-time updates
