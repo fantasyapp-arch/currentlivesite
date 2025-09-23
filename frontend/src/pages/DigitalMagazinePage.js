@@ -1,194 +1,205 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Download, Eye, Calendar, FileText, Star } from 'lucide-react';
+import { Sparkles, PlayCircle, Eye, Award, Users, Clock, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const DigitalMagazinePage = () => {
-  const [magazines, setMagazines] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchMagazines();
-  }, []);
-
-  const fetchMagazines = async () => {
-    try {
-      const response = await fetch(`${import.meta.env.REACT_APP_BACKEND_URL}/api/magazines`);
-      if (response.ok) {
-        const data = await response.json();
-        setMagazines(data);
-      }
-    } catch (error) {
-      console.error('Error fetching magazines:', error);
-    } finally {
-      setLoading(false);
-    }
+  const handleReadNow = () => {
+    // Navigate to magazine reader
+    window.open('/magazine-reader', '_blank');
   };
-
-  const handlePreview = (magazine) => {
-    // Open magazine preview in new tab
-    window.open(`/magazine-reader/${magazine._id}`, '_blank');
-  };
-
-  const handleDownload = (magazine) => {
-    // Handle magazine download
-    if (magazine.pdf_url) {
-      window.open(magazine.pdf_url, '_blank');
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading digital magazines...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="max-w-6xl mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <Link 
-                to="/" 
-                className="inline-flex items-center text-gray-600 hover:text-gray-900 mb-4"
-              >
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Home
-              </Link>
-              <h1 className="text-4xl font-serif font-bold text-gray-900">Digital Magazine</h1>
-              <p className="text-gray-600 mt-2">Explore our premium digital editions</p>
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-gray-900 via-black to-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-8 py-16">
+          <motion.div 
+            className="text-center"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-flex items-center bg-amber-500 text-black px-6 py-2 rounded-full text-sm font-semibold mb-8">
+              <Sparkles className="w-4 h-4 mr-2" />
+              DIGITAL MAGAZINE
             </div>
-          </div>
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">Just Urbane Magazine</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Premium lifestyle content featuring luxury fashion, technology, and exclusive interviews
+            </p>
+          </motion.div>
         </div>
       </div>
 
-      {/* Magazine Grid */}
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        {magazines.length === 0 ? (
-          <div className="text-center py-20">
-            <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No magazines available</h3>
-            <p className="text-gray-600">Check back soon for our latest digital editions.</p>
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {magazines.map((magazine, index) => (
-              <motion.div
-                key={magazine._id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group"
-              >
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                  {/* Magazine Cover */}
-                  <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 to-gray-700 h-80">
-                    {magazine.cover_image ? (
-                      <img
-                        src={magazine.cover_image}
-                        alt={magazine.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <FileText className="h-20 w-20 text-white/50" />
-                      </div>
-                    )}
-                    
-                    {/* Overlay */}
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300"></div>
-                    
-                    {/* Preview Badge */}
-                    {magazine.is_free_preview && (
-                      <div className="absolute top-4 left-4">
-                        <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                          Free Preview
-                        </span>
-                      </div>
-                    )}
-                    
-                    {/* Action Buttons */}
-                    <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => handlePreview(magazine)}
-                          className="flex-1 bg-white/90 backdrop-blur-sm text-gray-900 px-4 py-2 rounded-lg font-semibold hover:bg-white transition-colors duration-200 flex items-center justify-center"
-                        >
-                          <Eye className="h-4 w-4 mr-2" />
-                          Preview
-                        </button>
-                        <button
-                          onClick={() => handleDownload(magazine)}
-                          className="bg-blue-600/90 backdrop-blur-sm text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
-                        >
-                          <Download className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Magazine Info */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2">
-                      {magazine.title}
-                    </h3>
-                    
-                    <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
-                      <span className="flex items-center">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        {new Date(magazine.publication_date).toLocaleDateString('en-US', {
-                          month: 'long',
-                          year: 'numeric'
-                        })}
-                      </span>
-                      <span>{magazine.pages} pages</span>
-                    </div>
-                    
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-                      {magazine.description}
-                    </p>
-                    
-                    {/* Featured Articles */}
-                    {magazine.featured_articles && magazine.featured_articles.length > 0 && (
-                      <div className="mb-4">
-                        <h4 className="text-sm font-semibold text-gray-900 mb-2 flex items-center">
-                          <Star className="h-4 w-4 mr-1 text-yellow-500" />
-                          Featured Stories
-                        </h4>
-                        <div className="text-xs text-gray-600">
-                          {magazine.featured_articles.length} premium articles
-                        </div>
-                      </div>
-                    )}
-                    
-                    {/* Price */}
-                    <div className="flex items-center justify-between">
-                      <div>
-                        {magazine.is_free_preview ? (
-                          <span className="text-green-600 font-semibold">Free Preview</span>
-                        ) : (
-                          <span className="text-2xl font-bold text-gray-900">
-                            ₹{magazine.price}
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-sm text-gray-500">
-                        {magazine.issue_number}
-                      </div>
-                    </div>
-                  </div>
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-8 py-16">
+        {/* Magazine Preview Section */}
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <div className="relative group cursor-pointer" onClick={handleReadNow}>
+              <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl p-6 shadow-2xl group-hover:shadow-3xl transition-all duration-500">
+                <img 
+                  src="https://justurbane.in/magazine-pages/page-1.png" 
+                  alt="Just Urbane Magazine" 
+                  className="w-full aspect-[2622/3236] object-cover rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
+                />
+                <div className="absolute inset-6 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl flex items-center justify-center">
+                  <button className="bg-white text-black px-8 py-3 rounded-full font-semibold flex items-center space-x-3 shadow-lg">
+                    <Eye className="w-5 h-5" />
+                    <span>Read Magazine</span>
+                  </button>
                 </div>
-              </motion.div>
-            ))}
+              </div>
+              <div className="absolute -top-3 -right-3 bg-amber-500 text-black px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+                Latest Issue
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            className="space-y-8"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <div>
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">August 2025 Premium Edition</h2>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Dive into our latest digital magazine featuring exclusive celebrity interviews, luxury travel destinations, 
+                premium fashion trends, and cutting-edge technology reviews.
+              </p>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-6">
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl font-bold text-gray-900">6</div>
+                <div className="text-sm text-gray-600">Pages</div>
+              </div>
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl font-bold text-gray-900">15</div>
+                <div className="text-sm text-gray-600">Articles</div>
+              </div>
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl font-bold text-gray-900">30</div>
+                <div className="text-sm text-gray-600">Min Read</div>
+              </div>
+            </div>
+
+            {/* What's Inside */}
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-gray-900">What's Inside</h3>
+              <div className="space-y-3">
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                  <span className="text-gray-700">Exclusive Celebrity Interviews</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                  <span className="text-gray-700">Luxury Travel Destinations</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                  <span className="text-gray-700">Premium Fashion Collections</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                  <span className="text-gray-700">Latest Technology Reviews</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                  <span className="text-gray-700">Art & Culture Features</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button 
+                onClick={handleReadNow}
+                className="bg-black text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-colors duration-300 flex items-center justify-center space-x-3"
+              >
+                <PlayCircle className="w-5 h-5" />
+                <span>Read Now</span>
+              </button>
+              <Link
+                to="/pricing" 
+                className="border-2 border-black text-black px-8 py-4 rounded-xl font-semibold hover:bg-black hover:text-white transition-all duration-300 flex items-center justify-center space-x-3"
+              >
+                <span>Subscribe</span>
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Premium Content Experience */}
+        <motion.div 
+          className="bg-gray-50 rounded-2xl p-12 mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Premium Content Experience</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Discover why thousands of readers choose Just Urbane for their luxury lifestyle content
+            </p>
           </div>
-        )}
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto">
+                <Award className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900">Award-Winning Content</h3>
+              <p className="text-gray-600">Curated by industry experts and recognized for editorial excellence</p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto">
+                <Users className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900">Exclusive Access</h3>
+              <p className="text-gray-600">Get behind-the-scenes content and exclusive interviews</p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto">
+                <Clock className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900">Always Fresh</h3>
+              <p className="text-gray-600">New content updated regularly with the latest trends</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Call to Action */}
+        <motion.div 
+          className="text-center bg-black text-white rounded-2xl p-12"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+        >
+          <h2 className="text-3xl font-bold mb-6">Ready to Experience Premium?</h2>
+          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Start with 3 pages free, then unlock complete access to our premium digital magazine
+          </p>
+          <button 
+            onClick={handleReadNow}
+            className="bg-amber-500 hover:bg-amber-600 text-black font-bold px-10 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 inline-flex items-center space-x-3"
+          >
+            <PlayCircle className="w-6 h-6" />
+            <span>Start Reading</span>
+          </button>
+          <div className="mt-6 text-sm text-gray-400">✨ No credit card required for preview</div>
+        </motion.div>
       </div>
     </div>
   );
